@@ -325,7 +325,7 @@ async fn send(socket: &std::path::Path, request: &Value) -> Result<Value> {
 fn status(reply: &Value) -> Value {
     let state = &reply["state"];
     let keyboard = if state["paired"] == true && state["connected"].is_object() {
-        json!({"friendly_name":state["connected"]["name"],"firmware_version":state["firmware"],"current_layer":if state["layer_known"]==true {state["layer"].clone()}else{json!(-1)}})
+        json!({"friendly_name":state["connected"]["name"],"firmware_version":state["firmware"],"current_layer":if state["layer_known"]==true {state["layer"].clone()}else{json!(-1)},"transport":state["connected"]["transport"].as_str().unwrap_or("usb"),"batteries":state["batteries"]})
     } else {
         Value::Null
     };
@@ -338,7 +338,12 @@ async fn run(invocation: Invocation) -> Result<()> {
         reply = send(&socket, &invocation.request).await?;
     }
     if invocation.connect {
-        let deadline = tokio::time::Instant::now() + Duration::from_secs(2);
+        let deadline = tokio::time::Instant::now()
+            + Duration::from_secs(if reply["state"]["connected"]["transport"] == "bluetooth" {
+                45
+            } else {
+                2
+            });
         while reply["state"]["paired"] != true {
             ensure!(
                 reply["state"]["connected"].is_object(),
@@ -366,7 +371,7 @@ async fn run(invocation: Invocation) -> Result<()> {
             .as_array()
             .context("Missing keyboard list")?
             .iter()
-            .map(|k| json!({"id":k["id"],"friendly_name":k["name"],"is_connected":k["connected"]}))
+            .map(|k| json!({"id":k["id"],"friendly_name":k["name"],"is_connected":k["connected"],"transport":k["transport"].as_str().unwrap_or("usb"),"presence":k["presence"],"bluetooth_id":k["bluetooth_id"]}))
             .collect::<Vec<_>>();
         json!({"ok":true,"keyboards":keyboards})
     } else {
@@ -384,8 +389,9 @@ async fn run(invocation: Invocation) -> Result<()> {
                 if output["keyboard"].is_object() {
                     let k = &output["keyboard"];
                     println!(
-                        "Keyboard: {}\nFirmware: {}\nCurrent layer: {}",
+                        "Keyboard: {} ({})\nFirmware: {}\nCurrent layer: {}",
                         k["friendly_name"].as_str().unwrap_or("unknown"),
+                        k["transport"].as_str().unwrap_or("usb"),
                         k["firmware_version"].as_str().unwrap_or("unknown"),
                         k["current_layer"]
                     );
@@ -396,9 +402,10 @@ async fn run(invocation: Invocation) -> Result<()> {
             View::List => {
                 for k in output["keyboards"].as_array().unwrap() {
                     println!(
-                        "{}: {}{}",
+                        "{}: {} · {}{}",
                         k["id"],
                         k["friendly_name"].as_str().unwrap_or("unknown"),
+                        k["transport"].as_str().unwrap_or("usb"),
                         if k["is_connected"] == true {
                             " (connected)"
                         } else {
@@ -429,7 +436,8 @@ async fn main() -> ExitCode {
             return ExitCode::from(2);
         }
     };
-    match tokio::time::timeout(Duration::from_secs(5), run(invocation)).await {
+    let timeout = Duration::from_secs(if invocation.connect { 55 } else { 5 });
+    match tokio::time::timeout(timeout, run(invocation)).await {
         Ok(Ok(())) => ExitCode::SUCCESS,
         Ok(Err(error)) => {
             eprintln!("keyguru: {error:#}");

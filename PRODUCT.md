@@ -1,5 +1,7 @@
 # KeyGuru
 
+Wireless Voyager has a distinct hardware target and measured battery-housing outline. Support USB and opt-in native Bluetooth through the independent service, shared Oryx protocol 6, per-half battery state, wireless keycodes, Oryx builds that reuse the wireless layout ID, and explicit USB/Bluetooth file updates. Layout BIN and paired radio ZSAB are different update types. Keep classic Voyager compatibility and delegate advanced trackpad behavior to ZSA's Navigator companion app. Physical wireless behavior remains hardware-untested until a Wireless Voyager is available.
+
 <!-- impeccable:product-schema 1 -->
 
 ## Platform

@@ -24,8 +24,8 @@ struct KeyboardView: View {
             return result.union(CGRect(x:c.x-width/2, y:c.y-height/2, width:width, height:height))
         }
     }
-    private var geometry:[KeyPosition] {KeyboardBlueprint.geometry(for:state.geometry)}
-    private var bounds:CGRect {KeyboardHousing.bounds(for:geometry)}
+    private var geometry:[KeyPosition] {KeyboardBlueprint.geometry(for:state.geometry,model:state.keyboardModel)}
+    private var bounds:CGRect {KeyboardHousing.bounds(for:geometry,model:state.keyboardModel)}
     var body: some View {
         GeometryReader { proxy in
             let geometry=self.geometry
@@ -35,9 +35,9 @@ struct KeyboardView: View {
             let maximum = heatmap ? (state.heatmap.filter { $0.key.hasPrefix("\(layer):") }.values.max() ?? 1):1
             let pressedKeys=Set(state.pressed)
             let layerSpec=state.layout?.layers.first{$0.position==layer}
-            let blueprint=KeyboardBlueprint.profile(for:geometry)
+            let blueprint=KeyboardBlueprint.profile(for:geometry,model:state.keyboardModel)
             let gutter:CGFloat=blueprint == nil ? 5:0
-            KeyboardHousing(geometry:geometry,bounds:box,scale:scale,offset:offset)
+            KeyboardHousing(geometry:geometry,bounds:box,scale:scale,offset:offset,model:state.keyboardModel)
             ForEach(geometry.indices.map{DisplayedKey(index:$0,id:keyIDs[$0] ?? $0)}) { entry in
                 let index=entry.index
                 let key=geometry[index]

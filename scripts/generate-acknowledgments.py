@@ -19,7 +19,8 @@ def generate():
             continue
         directory = pathlib.Path(p["manifest_path"]).parent
         files = sorted(f for f in directory.rglob("*") if f.is_file() and
-                       f.name.lower().startswith(("license", "licence", "copying", "copyright", "notice", "unlicense")))
+                       f.name.lower().startswith(("license", "licence", "copying", "copyright", "notice", "unlicense")) and
+                       f.suffix.lower() not in {".rs", ".c", ".h", ".py", ".toml", ".json"})
         if p.get("license_file"):
             files.append(directory / p["license_file"])
         name, license_name, repository, note = p["name"], p["license"], p["repository"] or "", ""
@@ -30,14 +31,21 @@ def generate():
             files = [UPSTREAM / "winapi-MIT.txt"]
         if name == "r-efi":
             files.append(directory / "AUTHORS")
-        if name == "zapp-core":
+        if repository == "https://github.com/madsmtm/objc2":
+            files = [UPSTREAM / "objc2-license.md", UPSTREAM / "MIT.txt"]
+            note = "Used under the MIT license option. Upstream authors: " + ", ".join(p["authors"]) + ". The upstream license index and MIT terms follow."
+        if name in {"jni", "jni-macros", "jni-sys-macros", "rustls-platform-verifier-android"}:
+            notice = "jni" if name in {"jni", "jni-macros"} else "jni-sys" if name == "jni-sys-macros" else "rustls-platform-verifier"
+            files = [UPSTREAM / (notice + "-MIT.txt")]
+            note = "Used under the MIT license option; notice from the package's exact upstream source commit."
+        if name.startswith("zapp-"):
             files = [UPSTREAM / "zapp-LICENSE.md"]
             license_name, repository = "MIT + Commons Clause", "https://github.com/zsa/zapp"
-            note = "Firmware parsing and flashing. Source available with an additional sale restriction; not an unrestricted open-source license. Pinned commit a1be75837323001ad1ae8e5787d88cd33f2ccc46."
+            note = "ZSA protocol, USB/Bluetooth transport, firmware parsing and updates. Source available with an additional sale restriction; not an unrestricted open-source license. Pinned commit b05dc121c9028b30cb5c30177f45e50ec083f0dc."
         assert files, f"Missing license text: {name} {p['version']}"
         texts = []
         for file in dict.fromkeys(files):
-            value = file.read_text(encoding="utf-8").strip()
+            value = "\n".join(line.rstrip() for line in file.read_text(encoding="utf-8").splitlines()).strip()
             assert value, f"Empty license: {file}"
             if value not in [v[1] for v in texts]:
                 texts.append((str(file.relative_to(directory)) if file.is_relative_to(directory) else file.name, value))

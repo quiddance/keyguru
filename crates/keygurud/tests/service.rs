@@ -132,6 +132,10 @@ async fn independent_daemon_api_validation_configuration_and_shutdown() {
         .unwrap();
     let value: serde_json::Value = serde_json::from_str(&reply).unwrap();
     assert_eq!(value["api"]["running"], true);
+    assert_eq!(value["state"]["config"]["bluetooth_enabled"], false);
+    assert_eq!(value["state"]["connecting"], false);
+    assert!(value["state"]["batteries"].is_null());
+    assert_eq!(value["workbench"]["wireless"], true);
     let mut config = value["state"]["config"].clone();
     config["api_enabled"] = false.into();
     let reply = wire::request(

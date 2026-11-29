@@ -115,6 +115,7 @@ async fn main() -> Result<()> {
 
 async fn load_layouts(core: Controller, mut shutdown: watch::Receiver<bool>) {
     let mut attempted = String::new();
+    let mut attempted_pid = None;
     let mut retry = std::time::Instant::now();
     loop {
         if *shutdown.borrow() {
@@ -124,10 +125,14 @@ async fn load_layouts(core: Controller, mut shutdown: watch::Receiver<bool>) {
             && state.paired
             && state.layout.is_none()
             && keyguru_core::layout::identity(&state.firmware).is_some()
-            && (state.firmware != attempted || retry.elapsed() > Duration::from_secs(60))
+            && (state.firmware != attempted
+                || state.connected.as_ref().map(|d| d.pid) != attempted_pid
+                || retry.elapsed() > Duration::from_secs(60))
             && let Some(device) = state.connected
         {
             attempted = state.firmware.clone();
+            attempted_pid = Some(device.pid);
+            let (model, pid) = (device.model, device.pid);
             retry = std::time::Instant::now();
             let workbench = core.workbench.clone();
             let result = tokio::task::spawn_blocking(move || {
@@ -136,7 +141,7 @@ async fn load_layouts(core: Controller, mut shutdown: watch::Receiver<bool>) {
             .await;
             match result {
                 Ok(Ok(layout)) => {
-                    let _ = wire::command(&core, Command::ApplyLayout { layout }).await;
+                    let _ = wire::command(&core, Command::ApplyLayout { layout, model, pid }).await;
                 }
                 Ok(Err(e)) => {
                     eprintln!("Oryx layout unavailable; matrix view remains available: {e}")

@@ -46,11 +46,11 @@ struct KeyboardBlueprint:Decodable {
         do {return try JSONDecoder().decode([String:Self].self,from:Data(contentsOf:url))}
         catch {preconditionFailure("Invalid keyboard blueprint data: \(error)")}
     }()
-    static func profile(for geometry:[KeyPosition])->Self? {
+    static func profile(for geometry:[KeyPosition],model hint:String? = nil)->Self? {
         let model:String
-        switch geometry.count {case 52:model="voyager";case 72:model="moonlander";case 76:model="ergodox";default:return nil}
+        switch geometry.count {case 52:model=hint=="wireless_voyager" ? "wireless_voyager":"voyager";case 72:model="moonlander";case 76:model="ergodox";default:return nil}
         guard let profile=all[model],zip(profile.geometry,geometry).allSatisfy({$0.identity==$1.identity}) else {return nil}
         return profile
     }
-    static func geometry(for geometry:[KeyPosition])->[KeyPosition] {profile(for:geometry)?.geometry ?? geometry}
+    static func geometry(for geometry:[KeyPosition],model:String? = nil)->[KeyPosition] {profile(for:geometry,model:model)?.geometry ?? geometry}
 }

@@ -101,6 +101,11 @@ impl Binding {
     }
 }
 impl Draft {
+    pub fn normalize_legacy_target(&mut self) {
+        if self.pid == 0x1978 && self.model == Model::Voyager {
+            self.model = Model::WirelessVoyager;
+        }
+    }
     pub fn validate(&self) -> Result<()> {
         ensure!(
             Model::identify(0x3297, self.pid) == Some(self.model),

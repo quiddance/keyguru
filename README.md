@@ -4,6 +4,8 @@ A native macOS companion for ZSA keyboards: SwiftUI interface, Rust keyboard cor
 
 KeyGuru provides live key and layer display, Oryx labels with offline caching, session heatmaps, RGB and status-light control, app-specific Smart Layers, and ZSA's published `api.KeyboardService` gRPC interface. Layout Studio edits saved local layouts and builds firmware through a connected Oryx account. Firmware flashing uses Zapp.
 
+Wireless Voyager is a separate supported target, with USB and opt-in Bluetooth connections, Oryx protocol 6, per-half battery/charging status, Bluetooth/power keycodes, and its own measured battery-housing outline. Enable **Discover Bluetooth keyboards** in Service after pairing the board in macOS Bluetooth Settings. See [wireless setup and verification limits](docs/WIRELESS_VOYAGER.md).
+
 ## Build and run
 
 Requires macOS 14+, Xcode's Swift toolchain, and Rust/Cargo. Protobuf tooling is fetched by Cargo; no separate `protoc` install is required.
@@ -25,9 +27,9 @@ In **Layout Studio**, import an Oryx URL or `layout/revision`, choose a layout f
 
 The bottom of **Layout Studio** offers **Build on Oryx** after connecting an account. Imported layouts sync to their existing Oryx ID after checking ownership and keyboard geometry. Their title and public/private visibility are preserved unless you edit the title locally. Local-only drafts create one private account layout and retain its ID across edits, retries and restarts. Editable revisions are reused; compiled revisions get a new editable revision before uploading layers, keys, labels, lighting, configuration, macros and combos. Oryx compiles it, then KeyGuru downloads and checks the firmware’s checksum and hardware target. The button becomes **Flash…**. Readiness survives app/service restarts and clears on the next draft edit. The completed revision has a link in Studio. Cancellation leaves changes already synced in Oryx; it does not roll them back.
 
-**Flash** selects a BIN, HEX or DFU file and its exact keyboard revision. There is no QMK folder setup in the interface. Confirm installation and press the board's physical reset button. Waiting for boot mode times out after 60 seconds and can be cancelled; firmware writing cannot be cancelled. Closing the app leaves active jobs running in the service. Cancelling a cloud build waits for its current Oryx request, up to three minutes during compilation.
+**Flash** selects a BIN, HEX or DFU file and its exact keyboard revision. Wireless Voyager also accepts ZSAB radio bundles and offers USB/Bluetooth selection. There is no QMK folder setup in the interface. USB layout updates wait up to 60 seconds for the physical reset and can be cancelled before writing. Bluetooth and paired radio updates cannot be cancelled once started; keep the Mac awake and both halves powered on until verification finishes. Closing the app leaves active jobs running in the service. Cancelling a cloud build waits for its current Oryx request, up to three minutes during compilation.
 
-Native editing supports six action stages and up to 128 macro steps. Oryx supports four stages, a sole-tap macro of up to 24 steps, and requires its account acknowledgment for more than five macro steps. Cloud export blocks unsupported definitions with a key-specific explanation rather than dropping actions. Oryx decides tap-dance behavior automatically. Built-in Planck layer roles must match the public default; older drafts may need their original metadata restored or reimported. Local compilation remains optional for definitions Oryx cannot represent. Voyager GD32 local compilation is disabled until calibrated. HEX firmware cannot identify its exact ErgoDox variant, so flashing requires an explicit hardware selection. DFU firmware must identify the matching keyboard/revision in its suffix; ambiguous generic binaries, including some historical Oryx outputs, are rejected.
+Native editing supports six action stages and up to 128 macro steps. Oryx supports four stages, a sole-tap macro of up to 24 steps, and requires its account acknowledgment for more than five macro steps. Cloud export blocks unsupported definitions with a key-specific explanation rather than dropping actions. Oryx decides tap-dance behavior automatically. Built-in Planck layer roles must match the public default; older drafts may need their original metadata restored or reimported. Local compilation remains optional for definitions Oryx cannot represent. Wireless Voyager selects `zsa/wireless_voyager` and its wireless module. HEX firmware cannot identify its exact ErgoDox variant, so flashing requires an explicit hardware selection. DFU firmware must identify the matching keyboard/revision in its suffix; ambiguous generic binaries, including some historical Oryx outputs, are rejected.
 
 Library names, versions and full license texts are available in **Acknowledgments**, [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), and the [dependency guide](docs/DEPENDENCIES.md). Zapp's additional Commons Clause condition is identified separately. The original KeyGuru code still needs a license selected before public release.
 
@@ -44,7 +46,7 @@ Heatmap counting starts only after opt-in and after a layer report arrives. Coun
 ./target/release/keygurud request '{"op":"shutdown"}'
 ```
 
-The app's private control socket is `~/Library/Application Support/KeyGuru/control.sock`. By default, the gRPC socket is `~/Library/Application Support/.keymapp/keymapp.sock`, so existing Kontroll clients can use it. Existing active sockets are never replaced. Both sockets are accessible only by their owner. There is no network listener.
+The app's private control socket is `~/Library/Application Support/KeyGuru/control.sock`. By default, the gRPC socket is `~/Library/Application Support/.keymapp/keymapp.sock`, so clients of Kontroll’s original gRPC API can use it. Kontroll 2 connects directly to hardware and should not own a competing live session. Existing active sockets are never replaced. Both sockets are accessible only by their owner. There is no network listener.
 
 For isolated instances or a custom API socket:
 
@@ -109,7 +111,7 @@ KEYGURU_HARDWARE_SOCKET=/path/to/keymapp.sock cargo test -p keygurud --test hard
 
 ## Scope and references
 
-Oryx protocols 4 and 5 are supported. Older physical pairing sequences are not. Firmware-specific features may be absent, especially RGB control on Teensy ErgoDox boards. Protocol 4 may not report the active layer on connection: change layers once or activate one in the app. Until then the UI marks the state unknown, heatmaps and Smart Layers wait, and gRPC `current_layer` is `-1`.
+Oryx protocols 4, 5 and 6 use ZSA's shared codec. Historical physical pairing challenges are handled by that codec but remain hardware-untested. Firmware-specific features may be absent, especially RGB control on Teensy ErgoDox boards. Protocol 4 may not report the active layer on connection: change layers once or activate one in the app. Until then the UI marks the state unknown, heatmaps and Smart Layers wait, and gRPC `current_layer` is `-1`.
 
 The keyboard core is separate from the macOS UI. The current service uses Unix sockets, and foreground-app detection is implemented for macOS. Windows/Linux native clients are not part of this implementation.
 

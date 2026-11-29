@@ -63,9 +63,10 @@ pub async fn handle(
                 let state=command(&controller,Command::Snapshot).await?;
                 let device=state.connected.context("Connect a keyboard first")?;
                 let firmware=state.firmware;
+                let (model,pid)=(device.model,device.pid);
                 let workbench=controller.workbench.clone();
                 let layout=tokio::task::spawn_blocking(move||workbench.load_layout(device.model,device.pid,&firmware)).await??;
-                command(&controller,Command::ApplyLayout{layout}).await?
+                command(&controller,Command::ApplyLayout{layout,model,pid}).await?
             },
             Some("shutdown")=>{controller.workbench.begin_shutdown()?;let state=command(&controller,Command::Snapshot).await?;shutdown_requested=true;state},
             _=>if let Ok(edit)=serde_json::from_value::<keyguru_core::workbench::Edit>(request.clone()) {

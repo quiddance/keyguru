@@ -51,9 +51,9 @@ final class KeyboardPresentationTests:XCTestCase {
     @MainActor func testEachKeyboardHasACaseThatContainsItsKeysAndPreservesItsCount() throws {
         let url=try XCTUnwrap(Bundle.module.url(forResource:"geometry",withExtension:"json",subdirectory:"Fixtures"))
         let models=try JSONDecoder().decode([String:[KeyPosition]].self,from:Data(contentsOf:url))
-        for (model,count) in [("voyager",52),("moonlander",72),("ergodox",76),("planck",47)] {
+        for (model,count) in [("voyager",52),("wireless_voyager",52),("moonlander",72),("ergodox",76),("planck",47)] {
             let keys=try XCTUnwrap(models[model]);XCTAssertEqual(keys.count,count)
-            let paths=KeyboardHousing.paths(for:keys),bounds=KeyboardHousing.bounds(for:keys)
+            let paths=KeyboardHousing.paths(for:keys,model:model),bounds=KeyboardHousing.bounds(for:keys,model:model)
             XCTAssertEqual(paths.count,count==47 ? 1:2)
             for key in keys {
                 let center=KeyboardView.center(key)
@@ -66,8 +66,8 @@ final class KeyboardPresentationTests:XCTestCase {
     @MainActor func testNativeCapPathsReprojectOntoSourceAtEveryScale() throws {
         let url=try XCTUnwrap(Bundle.module.url(forResource:"geometry",withExtension:"json",subdirectory:"Fixtures"))
         let models=try JSONDecoder().decode([String:[KeyPosition]].self,from:Data(contentsOf:url))
-        for model in ["voyager","moonlander","ergodox"] {
-            let keys=try XCTUnwrap(models[model]),profile=try XCTUnwrap(KeyboardBlueprint.profile(for:keys))
+        for model in ["voyager","wireless_voyager","moonlander","ergodox"] {
+            let keys=try XCTUnwrap(models[model]),profile=try XCTUnwrap(KeyboardBlueprint.profile(for:keys,model:model))
             XCTAssertEqual(profile.keyPaths.count,keys.count)
             for unit:CGFloat in [32,64,112,160] {
                 for (index,key) in keys.enumerated() {

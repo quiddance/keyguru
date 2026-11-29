@@ -9,6 +9,7 @@ pub const USAGE: u16 = 0x61;
 #[serde(rename_all = "snake_case")]
 pub enum Model {
     Voyager,
+    WirelessVoyager,
     Moonlander,
     Ergodox,
     Planck,
@@ -20,7 +21,8 @@ impl Model {
             return None;
         }
         match pid {
-            0x1977 | 0x1978 => Some(Self::Voyager),
+            0x1977 => Some(Self::Voyager),
+            0x1978 => Some(Self::WirelessVoyager),
             0x1969 | 0x1972 => Some(Self::Moonlander),
             0x1307 | 0x4974..=0x4976 | 0x2010 | 0x2020 | 0x2030 => Some(Self::Ergodox),
             0x6060 | 0xc6ce | 0xc6cf => Some(Self::Planck),
@@ -30,6 +32,7 @@ impl Model {
     pub fn name(self) -> &'static str {
         match self {
             Self::Voyager => "Voyager",
+            Self::WirelessVoyager => "Wireless Voyager",
             Self::Moonlander => "Moonlander",
             Self::Ergodox => "ErgoDox EZ",
             Self::Planck => "Planck EZ",
@@ -38,6 +41,7 @@ impl Model {
     pub fn geometry(self, pid: u16) -> &'static str {
         match self {
             Self::Voyager => "voyager",
+            Self::WirelessVoyager => "wireless-voyager",
             Self::Moonlander => "moonlander",
             Self::Ergodox if matches!(pid, 0x2010 | 0x2020 | 0x2030) => "ergodox-ez-st",
             Self::Ergodox => "ergodox-ez",
@@ -46,7 +50,7 @@ impl Model {
     }
     pub fn leds(self) -> u8 {
         match self {
-            Self::Voyager => 52,
+            Self::Voyager | Self::WirelessVoyager => 52,
             Self::Moonlander => 72,
             Self::Ergodox => 76,
             Self::Planck => 47,
@@ -117,7 +121,7 @@ pub fn decode(data: &[u8]) -> Result<Event> {
         9 => Event::ToggleSmart,
         10 => Event::TriggerSmart,
         11 => Event::StatusControl(data[1] != 0),
-        0xfe => Event::Protocol(data[1]),
+        0xfd | 0xfe => Event::Protocol(data[1]),
         0xff => Event::Error(data[1]),
         _ => Event::Other,
     })
@@ -163,5 +167,19 @@ mod tests {
         assert!(sustain(-2).is_err());
         assert_eq!(Model::identify(0x1234, 0x1977), None);
         assert_eq!(Model::identify(0x3297, 0x1977), Some(Model::Voyager));
+        assert_eq!(
+            Model::identify(0x3297, 0x1978),
+            Some(Model::WirelessVoyager)
+        );
+        assert_eq!(Model::WirelessVoyager.geometry(0x1978), "wireless-voyager");
+        assert_eq!(
+            serde_json::to_value(Model::WirelessVoyager).unwrap(),
+            "wireless_voyager"
+        );
+        for opcode in [0xfd, 0xfe] {
+            packet.fill(0);
+            packet[..3].copy_from_slice(&[opcode, 6, 0xfe]);
+            assert_eq!(decode(&packet).unwrap(), Event::Protocol(6));
+        }
     }
 }

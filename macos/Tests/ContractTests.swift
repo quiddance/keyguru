@@ -5,6 +5,22 @@ import SwiftUI
 @testable import KeyGuru
 
 final class ContractTests: XCTestCase {
+    func testWirelessStateKeepsUnknownBatteryValuesAndOldConfigDefaults() throws {
+        let url=try XCTUnwrap(Bundle.module.url(forResource:"voyager",withExtension:"json",subdirectory:"Fixtures"))
+        var reply=try XCTUnwrap(JSONSerialization.jsonObject(with:Data(contentsOf:url)) as? [String:Any])
+        var state=reply["state"] as! [String:Any],keyboard=state["connected"] as! [String:Any]
+        keyboard["model"]="wireless_voyager";keyboard["pid"]=0x1978;keyboard["transport"]="bluetooth";keyboard["bluetooth_id"]="peripheral-uuid";state["connected"]=keyboard
+        state["batteries"]=["left":["level":0,"charging":false,"usb":false],"right":["level":NSNull(),"charging":NSNull(),"usb":NSNull()]]
+        state["protocol"]=6;state["connecting"]=true;reply["state"]=state
+        let decoded=try JSONDecoder().decode(ServiceReply.self,from:JSONSerialization.data(withJSONObject:reply))
+        XCTAssertEqual(decoded.state?.keyboardModel,"wireless_voyager");XCTAssertEqual(decoded.state?.connected?.connectionName,"Bluetooth")
+        XCTAssertEqual(decoded.state?.batteries?.left.level,0);XCTAssertEqual(decoded.state?.batteries?.left.charging,false)
+        XCTAssertNil(decoded.state?.batteries?.right.level);XCTAssertNil(decoded.state?.batteries?.right.charging)
+        XCTAssertFalse(try XCTUnwrap(decoded.state?.config.bluetoothEnabled))
+        XCTAssertEqual(KeyboardTarget.all.first{$0.pid==0x1978}?.model,"wireless_voyager")
+        XCTAssertEqual(KeyAction(code:"BT_MENU",layer:nil,description:nil).label,"Bluetooth")
+        XCTAssertEqual(KeyAction(code:"ZSA_SHP",layer:nil,description:nil).symbol,"power")
+    }
     @MainActor func testLitKeysKeepReadableLegendsIncludingMutedInheritedKeys() throws {
         for hex in ["#FFFFFF","#000000","#FF0000","#00FF00","#0000FF","#FFAE64","#841DCC"] {
             for inherited in [false,true] {

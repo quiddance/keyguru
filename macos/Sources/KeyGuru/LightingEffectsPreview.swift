@@ -2,7 +2,7 @@ import AppKit
 import SwiftUI
 
 struct LightingEffectsPreview:View {
-    private var geometry:[KeyPosition] {KeyboardBlueprint.geometry(for:keyboard.geometry)}
+    private var geometry:[KeyPosition] {KeyboardBlueprint.geometry(for:keyboard.geometry,model:keyboard.keyboardModel)}
     let keyboard:KeyboardState
     let options:[SettingEffect]
     let disabled:Set<String>
@@ -75,7 +75,7 @@ struct LightingEffectsPreview:View {
 }
 
 private struct LightingPreviewKeyboard:View {
-    private var geometry:[KeyPosition] {KeyboardBlueprint.geometry(for:keyboard.geometry)}
+    private var geometry:[KeyPosition] {KeyboardBlueprint.geometry(for:keyboard.geometry,model:keyboard.keyboardModel)}
     let keyboard:KeyboardState
     let effect:LightingEffect
     let press:(Int,CGPoint)->Void
@@ -84,7 +84,7 @@ private struct LightingPreviewKeyboard:View {
             let box=KeyboardView.bounds(for:geometry)
             let scale=max(0.01,min((proxy.size.width-24)/max(box.width,1),(proxy.size.height-24)/max(box.height,1)))
             let origin=CGPoint(x:(proxy.size.width-box.width*scale)/2,y:(proxy.size.height-box.height*scale)/2)
-            let blueprint=KeyboardBlueprint.profile(for:geometry)
+            let blueprint=KeyboardBlueprint.profile(for:geometry,model:keyboard.keyboardModel)
             let gutter:CGFloat=blueprint == nil ? 3:0
             Canvas {context,_ in
                 for (index,key) in geometry.enumerated() {

@@ -64,6 +64,9 @@ for item in unique.values():
         item['requires_setting'] = 'enableSpaceCadet'
         item['setting_label'] = 'Space Cadet keys'
 unique['KG_CONSUMER_019E'] = dict(code='KG_CONSUMER_019E',label='Lock screen (macOS)',category='System',aliases=['MAC_LOCK'],basic=False)
+# ZSA's wireless module is newer than some local QMK checkouts.
+unique['BLE_MENU'] = dict(code='BLE_MENU',label='Bluetooth connections',category='ZSA Wireless',aliases=['BT_MENU'],basic=False)
+unique['ZSA_SHIP_MODE'] = dict(code='ZSA_SHIP_MODE',label='Power off keyboard',category='ZSA Wireless',aliases=['ZSA_SHP'],basic=False)
 assert 'KC_A' in unique and 'KC_MS_DBL_CLICK' in unique and len(unique) > 1000
 assert 'KC_MS_BTN1' in unique['QK_MOUSE_BUTTON_1']['aliases']
 destination = root / 'crates/keyguru-core/src/key-catalog.json'

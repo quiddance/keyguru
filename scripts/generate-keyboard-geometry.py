@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CORE = ROOT / "crates/keyguru-core/src/geometry.json"
 PROFILES = ROOT / "macos/Sources/KeyGuru/Resources/KeyboardBlueprints.json"
 FIXTURE = ROOT / "macos/Tests/Fixtures/geometry.json"
-COUNTS = {"voyager": 52, "moonlander": 72, "ergodox": 76}
+COUNTS = {"voyager": 52, "wireless_voyager": 52, "moonlander": 72, "ergodox": 76}
 
 
 def generate():
@@ -22,7 +22,7 @@ def generate():
         assert len(keys) == len(profile["key_paths_local"]) == len(profile["key_paths"]) == count
         assert len(profile["case_paths"]) == 2
         identities = lambda rows: [(k["row"], k["col"], k["qmk_index"]) for k in rows]
-        assert identities(keys) == identities(geometry[model]), f"{model} logical key order changed"
+        assert identities(keys) == identities(geometry.get(model, geometry["voyager"])), f"{model} logical key order changed"
         assert sorted(k["qmk_index"] for k in keys) == list(range(count))
         for key in keys:
             assert all(math.isfinite(key[k]) for k in ["x", "y", "w", "h", "r", "rx", "ry"])

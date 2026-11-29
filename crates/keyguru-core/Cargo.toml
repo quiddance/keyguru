@@ -5,7 +5,7 @@ edition.workspace = true
 
 [features]
 default = ["flashing"]
-flashing = ["dep:zapp-core", "dep:nusb"]
+flashing = ["dep:nusb", "dep:zapp-update"]
 local-builds = ["flashing"]
 
 [dependencies]
@@ -14,7 +14,10 @@ serde.workspace = true
 serde_json.workspace = true
 hidapi = "2"
 reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
-zapp-core = { git = "https://github.com/zsa/zapp", rev = "a1be75837323001ad1ae8e5787d88cd33f2ccc46", optional = true }
+zapp-core = { git = "https://github.com/zsa/zapp", rev = "b05dc121c9028b30cb5c30177f45e50ec083f0dc" }
+zapp-hid-proto = { git = "https://github.com/zsa/zapp", rev = "b05dc121c9028b30cb5c30177f45e50ec083f0dc" }
+zapp-ble = { git = "https://github.com/zsa/zapp", rev = "b05dc121c9028b30cb5c30177f45e50ec083f0dc" }
+zapp-update = { git = "https://github.com/zsa/zapp", rev = "b05dc121c9028b30cb5c30177f45e50ec083f0dc", optional = true }
 nusb = { version = "0.2", optional = true }
 md5 = "0.8.0"
 

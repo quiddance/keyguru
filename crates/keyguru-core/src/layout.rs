@@ -31,6 +31,7 @@ pub fn geometry(model: Model) -> Vec<KeyPosition> {
         serde_json::from_str(include_str!("geometry.json")).expect("bundled geometry");
     data[match model {
         Model::Voyager => "voyager",
+        Model::WirelessVoyager => "wireless_voyager",
         Model::Moonlander => "moonlander",
         Model::Ergodox => "ergodox",
         Model::Planck => "planck",
@@ -167,6 +168,7 @@ mod tests {
     fn geometry_and_layout_identity() {
         for (model, count) in [
             (Model::Voyager, 52),
+            (Model::WirelessVoyager, 52),
             (Model::Moonlander, 72),
             (Model::Ergodox, 76),
             (Model::Planck, 47),

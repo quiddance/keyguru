@@ -7,6 +7,7 @@ use std::{fs, path::Path};
 pub struct Config {
     pub api_enabled: bool,
     pub auto_connect: bool,
+    pub bluetooth_enabled: bool,
     pub heatmap_enabled: bool,
     pub smart_layers_enabled: bool,
     pub smart_layers: Vec<SmartLayer>,

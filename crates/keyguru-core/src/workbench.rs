@@ -131,6 +131,10 @@ pub enum Edit {
         path: PathBuf,
         model: Model,
         pid: u16,
+        #[serde(default)]
+        transport: crate::Transport,
+        #[serde(default)]
+        device: Option<String>,
     },
     CancelJob,
 }
@@ -149,8 +153,17 @@ impl Workbench {
     pub fn open(directory: PathBuf) -> Result<Arc<Self>> {
         let path = directory.join("draft.json");
         let draft = if path.exists() {
-            let d: Draft = serde_json::from_slice(&read_bounded(&path, 2_000_000)?)?;
+            let mut d: Draft = serde_json::from_slice(&read_bounded(&path, 2_000_000)?)?;
+            let original = d.model;
+            d.normalize_legacy_target();
             d.validate()?;
+            if original != d.model {
+                fs::write(
+                    path.with_extension("pending"),
+                    serde_json::to_vec_pretty(&d)?,
+                )?;
+                fs::rename(path.with_extension("pending"), &path)?;
+            }
             Some(d)
         } else {
             None
@@ -178,7 +191,7 @@ impl Workbench {
     }
     pub fn status(&self) -> Value {
         let prepared=self.prepared.lock().unwrap().as_ref().map(|p|json!({"path":p.path,"revision":p.revision,"layout_id":p.layout_id,"model":p.draft.model,"pid":p.draft.pid}));
-        json!({"local_builds":cfg!(feature="local-builds"),"flashing":cfg!(feature="flashing"),"oryx_sync":true,"prepared_firmware":prepared,"job":self.job.lock().unwrap().clone(),"has_draft":self.draft.lock().unwrap().is_some()})
+        json!({"local_builds":cfg!(feature="local-builds"),"flashing":cfg!(feature="flashing"),"oryx_sync":true,"wireless":true,"prepared_firmware":prepared,"job":self.job.lock().unwrap().clone(),"has_draft":self.draft.lock().unwrap().is_some()})
     }
     pub fn can_shutdown(&self) -> Result<()> {
         ensure!(
@@ -238,7 +251,13 @@ impl Workbench {
         match edit {
             Edit::Build { qmk_directory } => self.start_build(qmk_directory)?,
             Edit::BuildOryx { token } => self.start_oryx_build(token)?,
-            Edit::Flash { path, model, pid } => self.start_flash(path, model, pid, controller)?,
+            Edit::Flash {
+                path,
+                model,
+                pid,
+                transport,
+                device,
+            } => self.start_flash(path, model, pid, transport, device, controller)?,
             Edit::CancelJob => {
                 let mut job = self.job.lock().unwrap();
                 ensure!(
@@ -329,7 +348,10 @@ impl Workbench {
                         })
                     }
                     Edit::ImportDraft { path } => {
-                        next = Some(serde_json::from_slice(&read_bounded(&path, 2_000_000)?)?)
+                        let mut draft: Draft =
+                            serde_json::from_slice(&read_bounded(&path, 2_000_000)?)?;
+                        draft.normalize_legacy_target();
+                        next = Some(draft);
                     }
                     Edit::RestoreOryxSettings { token } => {
                         let draft = next.as_mut().context("Import a layout first")?;
@@ -716,11 +738,13 @@ impl Workbench {
         path: PathBuf,
         model: Model,
         pid: u16,
+        transport: crate::Transport,
+        device: Option<String>,
         controller: Controller,
     ) -> Result<()> {
         #[cfg(not(feature = "flashing"))]
         {
-            let _ = (path, model, pid, controller);
+            let _ = (path, model, pid, transport, device, controller);
             bail!("This build has no flashing support.");
         }
         #[cfg(feature = "flashing")]
@@ -729,19 +753,51 @@ impl Workbench {
                 Model::identify(0x3297, pid) == Some(model),
                 "Select a matching hardware revision"
             );
-            let firmware =
-                zapp_core::firmware::load_firmware_from_bytes(&read_bounded(&path, 2_000_000)?)?;
-            crate::firmware::validate_target(&firmware, model, pid)?;
+            let snapshot = controller.request(Command::Snapshot)?;
+            ensure!(
+                !snapshot.connecting,
+                "Wait for the Bluetooth connection attempt to finish before flashing"
+            );
+            if transport == crate::Transport::Bluetooth {
+                ensure!(
+                    snapshot.config.bluetooth_enabled,
+                    "Enable Bluetooth discovery in Service first"
+                );
+                ensure!(
+                    device
+                        .as_ref()
+                        .is_some_and(|id| snapshot
+                            .devices
+                            .iter()
+                            .any(|d| d.bluetooth_id.as_ref() == Some(id) && d.model == model)),
+                    "Select a discovered Bluetooth keyboard before flashing"
+                );
+            }
+            let firmware = crate::firmware::Image::parse(
+                &read_bounded(&path, 4_000_000)?,
+                path.extension().and_then(|e| e.to_str()).unwrap_or(""),
+                model,
+                pid,
+                transport,
+            )?;
             self.begin(
                 "waiting",
-                "Press your keyboard’s physical reset button. Waiting up to 60 seconds…",
+                if transport == crate::Transport::Usb {
+                    "Press your keyboard’s physical reset button. Waiting up to 60 seconds…"
+                } else {
+                    "Connecting to the selected Bluetooth keyboard…"
+                },
             )?;
             self.usb_blocked.store(true, Ordering::SeqCst);
             let this = self.clone();
             std::thread::spawn(move || {
                 let result = (|| {
-                    controller.request(Command::Disconnect)?;
-                    crate::firmware::flash(&this, firmware, model, pid)
+                    let state = controller.request(Command::Disconnect)?;
+                    ensure!(
+                        !state.connecting,
+                        "A Bluetooth connection was opening. Wait for it to close, then retry flashing."
+                    );
+                    firmware.install(&this, model, pid, transport, device)
                 })();
                 this.finish(result);
             });
@@ -893,6 +949,7 @@ fn read_bounded(path: &Path, limit: u64) -> Result<Vec<u8>> {
 fn target(model: Model, pid: u16) -> Result<&'static str> {
     Ok(match (model, pid) {
         (Model::Voyager, 0x1977) => "zsa/voyager",
+        (Model::WirelessVoyager, 0x1978) => "zsa/wireless_voyager",
         (Model::Moonlander, 0x1969) => "zsa/moonlander/reva",
         (Model::Moonlander, 0x1972) => "zsa/moonlander/revb",
         (Model::Ergodox, 0x4974 | 0x1307) => "zsa/ergodox_ez/m32u4/base",
@@ -912,6 +969,32 @@ fn target(model: Model, pid: u16) -> Result<&'static str> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn legacy_wireless_draft_is_migrated_without_changing_its_layout_id() {
+        let directory =
+            std::env::temp_dir().join(format!("keyguru-wireless-migration-{}", std::process::id()));
+        fs::create_dir_all(&directory).unwrap();
+        let draft = json!({"model":"voyager","pid":0x1978,"layout":{"title":"Existing wireless draft","identity":"existing/revision","layers":[{"position":0,"keys":vec![json!({});52]}]}});
+        fs::write(
+            directory.join("draft.json"),
+            serde_json::to_vec(&draft).unwrap(),
+        )
+        .unwrap();
+        let workbench = Workbench::open(directory.clone()).unwrap();
+        let saved: Draft =
+            serde_json::from_slice(&fs::read(directory.join("draft.json")).unwrap()).unwrap();
+        assert_eq!(saved.model, Model::WirelessVoyager);
+        assert_eq!(saved.layout.identity, "existing/revision");
+        assert_eq!(workbench.status()["wireless"], true);
+        assert!(
+            serde_json::from_value::<Edit>(
+                json!({"op":"flash","path":"/tmp/test.bin","model":"voyager","pid":0x1977})
+            )
+            .is_ok()
+        );
+        assert!(serde_json::from_value::<Edit>(json!({"op":"flash","path":"/tmp/test.bin","model":"wireless_voyager","pid":0x1978,"transport":"bluetooth","device":"UUID"})).is_ok());
+        fs::remove_dir_all(directory).unwrap();
+    }
     #[test]
     fn prepared_firmware_survives_restart_only_for_the_same_draft_and_existing_file() {
         let directory =

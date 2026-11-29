@@ -68,14 +68,22 @@ pub fn export(draft: &Draft, macro_acknowledged: bool) -> Result<Upload> {
             }
         }
     }
+    let mut config = draft
+        .layout
+        .extra
+        .get("config")
+        .filter(|v| !v.is_null())
+        .cloned()
+        .unwrap_or(json!({}));
+    if draft.model == crate::protocol::Model::WirelessVoyager {
+        config
+            .as_object_mut()
+            .context("Invalid keyboard configuration")?
+            .insert("qmk24".into(), json!(true));
+    }
     Ok(Upload {
         layers,
-        config: draft
-            .layout
-            .extra
-            .get("config")
-            .cloned()
-            .unwrap_or(json!({})),
+        config,
         combos,
         navigators: draft
             .layout
@@ -481,7 +489,7 @@ fn build_with_api(
             owned
                 .iter()
                 .any(|layout| layout["hashId"] == id && layout["geometry"] == geometry),
-            "This Oryx layout is not owned by the connected account for this keyboard. Import a layout from your Oryx library; no duplicate was created."
+            "This Oryx layout is not owned by the connected account for this keyboard. For a wired-to-wireless migration, use Oryx’s Migrate to Wireless once, then import that layout. No duplicate was created."
         );
         progress("uploading", "Syncing your existing Oryx layout")?;
         id
@@ -489,7 +497,7 @@ fn build_with_api(
         progress("uploading", "Creating your Oryx layout")?;
         let created = api.request(
         "mutation($id:String!,$parent:String!,$geometry:String!,$alternate:Boolean){createLayout(title:\"KeyGuru build\",revisionHashId:$id,parentHashId:$parent,geometry:$geometry,mcuAlternate:$alternate){hashId}}",
-        json!({"id":seed_revision,"parent":default_id,"geometry":geometry,"alternate":matches!((draft.model,draft.pid),(crate::protocol::Model::Voyager,0x1978)|(crate::protocol::Model::Moonlander,0x1972))}),
+        json!({"id":seed_revision,"parent":default_id,"geometry":geometry,"alternate":matches!((draft.model,draft.pid),(crate::protocol::Model::Moonlander,0x1972))}),
         )?;
         let id = hash(&created["createLayout"]["hashId"])?;
         uploads.push(json!({"source":source,"layout_id":id}));
@@ -787,12 +795,25 @@ mod tests {
         corrupt: bool,
         owned: Value,
     ) -> (String, Arc<Mutex<Vec<Value>>>, thread::JoinHandle<()>) {
+        server_for_geometry(private, corrupt, owned, "voyager")
+    }
+    fn server_for_geometry(
+        private: bool,
+        corrupt: bool,
+        owned: Value,
+        geometry: &'static str,
+    ) -> (String, Arc<Mutex<Vec<Value>>>, thread::JoinHandle<()>) {
         let listener = TcpListener::bind("127.0.0.1:0").unwrap();
         listener.set_nonblocking(true).unwrap();
         let origin = format!("http://{}", listener.local_addr().unwrap());
         let journal = Arc::new(Mutex::new(Vec::new()));
         let captured = journal.clone();
         let thread = thread::spawn(move || {
+            let mut target_firmware = firmware();
+            if geometry == "wireless-voyager" {
+                let offset = target_firmware.len() - 14;
+                target_firmware[offset] = 0x92;
+            }
             let deadline = Instant::now() + Duration::from_secs(10);
             let mut combo_created = false;
             let mut forked = false;
@@ -830,7 +851,7 @@ mod tests {
                 let mut body = vec![0; length];
                 reader.read_exact(&mut body).unwrap();
                 let (bytes, stop) = if download {
-                    let mut image = firmware();
+                    let mut image = target_firmware.clone();
                     if corrupt {
                         image[0] ^= 1;
                     }
@@ -873,7 +894,8 @@ mod tests {
                     } else if q.contains("createLayout(") {
                         assert_eq!(vars["id"], "seed");
                         assert_eq!(vars["parent"], "public-default");
-                        assert_eq!(vars["geometry"], "voyager");
+                        assert_eq!(vars["geometry"], geometry);
+                        assert_eq!(vars["alternate"], false);
                         created_copy = true;
                         json!({"createLayout":{"hashId":"copy"}})
                     } else if q.contains("forkRevision") {
@@ -883,7 +905,7 @@ mod tests {
                     } else if q.contains("createLayer") {
                         json!({"createLayer":{"hashId":"layer1"}})
                     } else if q.contains("compileRevision") {
-                        json!({"compileRevision":{"md5":format!("{:x}",md5::compute(firmware())),"buildErrorLog":null}})
+                        json!({"compileRevision":{"md5":format!("{:x}",md5::compute(&target_firmware)),"buildErrorLog":null}})
                     } else {
                         json!({"result":{"hashId":"copy","status":true}})
                     };
@@ -942,6 +964,53 @@ mod tests {
             "copy"
         );
         std::fs::remove_dir_all(dir).unwrap();
+    }
+    #[cfg(feature = "flashing")]
+    #[test]
+    fn wireless_cloud_build_reuses_its_owned_layout_and_correct_geometry() {
+        let (origin, journal, server) = server_for_geometry(
+            true,
+            false,
+            json!([{"hashId":"original","geometry":"wireless-voyager"}]),
+            "wireless-voyager",
+        );
+        let api = Api {
+            client: reqwest::blocking::Client::new(),
+            token: "test-session".into(),
+            origin,
+        };
+        let directory =
+            std::env::temp_dir().join(format!("keyguru-wireless-cloud-{}", std::process::id()));
+        let mut draft = draft();
+        draft.model = crate::protocol::Model::WirelessVoyager;
+        draft.pid = 0x1978;
+        draft.layout.identity = "original/previous".into();
+        draft
+            .layout
+            .extra
+            .insert("oryxLayoutId".into(), json!("original"));
+        let result = build_with_api(&draft, &directory, |_, _| Ok(()), &api).unwrap();
+        server.join().unwrap();
+        assert_eq!(result.layout_id, "original");
+        assert_eq!(export(&draft, true).unwrap().config["qmk24"], true);
+        let requests = journal.lock().unwrap();
+        assert!(
+            requests
+                .iter()
+                .filter(|r| r["query"].as_str().unwrap().contains("layout(hashId"))
+                .all(|r| r["variables"]["geometry"] == "wireless-voyager")
+        );
+        assert!(
+            requests
+                .iter()
+                .all(|r| !r["query"].as_str().unwrap().contains("createLayout("))
+        );
+        assert!(
+            requests
+                .iter()
+                .any(|r| r["query"].as_str().unwrap().contains("compileRevision"))
+        );
+        std::fs::remove_dir_all(directory).unwrap();
     }
     #[cfg(feature = "flashing")]
     #[test]

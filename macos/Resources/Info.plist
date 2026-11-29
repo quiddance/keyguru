@@ -13,4 +13,5 @@
     <key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
     <key>NSHighResolutionCapable</key><true/>
     <key>NSPrincipalClass</key><string>NSApplication</string>
+    <key>NSBluetoothAlwaysUsageDescription</key><string>KeyGuru connects to your Wireless Voyager to show its layout, control layers and lighting, and update firmware.</string>
 </dict></plist>

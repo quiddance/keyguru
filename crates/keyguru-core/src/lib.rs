@@ -10,6 +10,8 @@ pub mod navigator;
 pub mod oryx;
 pub mod protocol;
 pub mod settings;
+mod transport;
 pub mod workbench;
 
 pub use controller::{Command, Controller, DeviceInfo, Snapshot};
+pub use transport::Transport;

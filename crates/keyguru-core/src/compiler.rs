@@ -45,6 +45,11 @@ fn key_facts() -> &'static std::collections::HashMap<&'static str, KeyFacts> {
     })
 }
 pub fn unavailable_reason(code: &str, draft: Option<&Draft>) -> Option<String> {
+    if matches!(code, "BLE_MENU" | "BT_MENU" | "ZSA_SHIP_MODE" | "ZSA_SHP")
+        && draft.is_some_and(|d| d.model != Model::WirelessVoyager)
+    {
+        return Some("This key requires a Wireless Voyager.".into());
+    }
     let fact = key_facts().get(code)?;
     if let Some(reason) = fact.reason {
         return Some(reason.into());
@@ -98,7 +103,9 @@ fn chordal_hold_hand(
 ) -> &'static str {
     // Electrical matrix identities and QMK argument order stay fixed when the drawing changes.
     let (right, thumb) = match model {
-        Model::Voyager | Model::Moonlander => (key.row >= 6, matches!(key.row, 5 | 11)),
+        Model::Voyager | Model::WirelessVoyager | Model::Moonlander => {
+            (key.row >= 6, matches!(key.row, 5 | 11))
+        }
         Model::Ergodox => (key.row >= 7, key.col == 5),
         // Planck's bottom row crosses electrical halves. The centered 2u space is its thumb key.
         Model::Planck => (
@@ -133,6 +140,9 @@ pub fn generate(d: &Draft) -> Result<FirmwareSource> {
     };
     let mut config = settings::config(d)?;
     let mut modules = vec!["zsa/oryx", "zsa/defaults", "zsa/doubleclick"];
+    if d.model == Model::WirelessVoyager {
+        modules.push("zsa/wireless");
+    }
     let mut rules = String::from(
         "TAP_DANCE_ENABLE = yes\nLAYER_LOCK_ENABLE = yes\nCAPS_WORD_ENABLE = yes\nREPEAT_KEY_ENABLE = yes\n",
     );
@@ -656,7 +666,8 @@ fn navigator(d: &Draft, config: &mut String, modules: &mut Vec<&'static str>) ->
         return Ok(());
     };
     ensure!(
-        d.model == Model::Voyager || navs.values().all(Value::is_null),
+        matches!(d.model, Model::Voyager | Model::WirelessVoyager)
+            || navs.values().all(Value::is_null),
         "Navigator modules currently require a Voyager target"
     );
     let mut kinds = BTreeSet::new();
@@ -818,6 +829,26 @@ fn navigator(d: &Draft, config: &mut String, modules: &mut Vec<&'static str>) ->
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn wireless_module_and_keycodes_require_the_wireless_target() {
+        let mut draft:Draft=serde_json::from_value(json!({"model":"wireless_voyager","pid":0x1978,"layout":{"title":"Wireless","identity":"default/latest","config":{"qmk24":true},"layers":[{"position":0,"keys":vec![json!({"tap":{"code":"KC_A"}});52]}]}})).unwrap();
+        draft.layout.layers[0].keys[0] = json!({"tap":{"code":"BT_MENU"}});
+        draft.layout.layers[0].keys[1] = json!({"tap":{"code":"ZSA_SHIP_MODE"}});
+        draft.validate().unwrap();
+        let source = generate(&draft).unwrap();
+        assert!(source.modules.to_string().contains("zsa/wireless"));
+        assert!(source.source.contains("BT_MENU"));
+        assert!(source.source.contains("ZSA_SHIP_MODE"));
+        assert!(unavailable_reason("BT_MENU", Some(&draft)).is_none());
+        draft.model = Model::Voyager;
+        draft.pid = 0x1977;
+        assert!(
+            unavailable_reason("BLE_MENU", Some(&draft))
+                .unwrap()
+                .contains("Wireless Voyager")
+        );
+        assert!(generate(&draft).is_err());
+    }
     #[test]
     fn chordal_hands_use_hardware_identity_and_exclude_only_thumb_positions() {
         // Expected LAYOUT argument order from each ZSA QMK keyboard definition.

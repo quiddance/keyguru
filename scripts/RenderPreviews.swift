@@ -25,8 +25,8 @@ struct DesignPreview: App {
         for (name,profile) in KeyboardBlueprint.all.sorted(by:{$0.key<$1.key}) {
             let layer=KeyboardLayer(title:nil,position:0,keys:Array(repeating:blank,count:profile.geometry.count),color:nil,automouse:nil)
             let layout=KeyboardLayout(title:name,identity:"verification",layers:[layer],config:nil,navigators:nil,combos:nil)
-            let state=KeyboardState(devices:[],connected:nil,firmware:"",protocol:nil,paired:false,pairing:[],layer:0,layerKnown:true,pressed:[],heatmap:[:],config:ServiceConfig(),layout:layout,geometry:profile.geometry,error:nil,foregroundApp:nil)
-            let bounds=KeyboardHousing.bounds(for:profile.geometry)
+            let state=KeyboardState(devices:[],connected:nil,firmware:"",protocol:nil,paired:false,pairing:[],layer:0,layerKnown:true,pressed:[],heatmap:[:],config:ServiceConfig(),layout:layout,geometry:profile.geometry,error:nil,foregroundApp:nil,model:name)
+            let bounds=KeyboardHousing.bounds(for:profile.geometry,model:name)
             let view=KeyboardView(state:state,layer:0,selection:.constant(nil))
                 .frame(width:bounds.width*unit,height:bounds.height*unit).environment(\.colorScheme,.light)
             let renderer=ImageRenderer(content:view);renderer.scale=1
@@ -43,7 +43,7 @@ struct DesignPreview: App {
                 if keyboard=="gallery" {
                     ScrollView {
                         VStack(alignment:.leading,spacing:28) {
-                            ForEach(["voyager","moonlander","ergodox","planck"],id:\.self) {name in
+                            ForEach(["voyager","wireless_voyager","moonlander","ergodox","planck"],id:\.self) {name in
                                 let state=previewReply(name).state!
                                 Text(name.capitalized).font(.title2.bold())
                                 KeyboardView(state:state,layer:0,selection:.constant(nil))
@@ -55,7 +55,7 @@ struct DesignPreview: App {
                 HStack {
                     Text("Synthetic data").font(.caption).foregroundStyle(.secondary)
                     Spacer()
-                    Picker("Keyboard",selection:$keyboard){ForEach(["voyager","moonlander","ergodox","planck","actions","navigators","gallery"],id:\.self){Text($0.capitalized).tag($0)}}.labelsHidden().frame(width:120)
+                    Picker("Keyboard",selection:$keyboard){ForEach(["voyager","wireless_voyager","moonlander","ergodox","planck","actions","navigators","gallery"],id:\.self){Text($0.replacingOccurrences(of:"_",with:" ").capitalized).tag($0)}}.labelsHidden().frame(width:160)
                     Toggle("Compact",isOn:$compact).toggleStyle(.switch).controlSize(.small).accessibilityLabel("Compact window")
                     Toggle("Dark",isOn:$dark).toggleStyle(.switch).controlSize(.small).accessibilityLabel("Dark appearance")
                 }.padding(.horizontal,18).padding(.vertical,8).background(Theme.canvas)
@@ -89,10 +89,11 @@ struct DesignPreview: App {
             let layout:[String:Any]=["title":"\(keyboard.capitalized) · design preview","identity":"local/preview-\(keyboard)","layers":[["position":0,"title":"Main","keys":keys]]]
             var state=value["state"] as! [String:Any]
             state["layout"]=layout;state["geometry"]=geometry;state["pressed"]=[]
-            var device=state["connected"] as! [String:Any];device["model"]=keyboard;device["name"]="\(keyboard.capitalized) (preview)";state["connected"]=device
+            var device=state["connected"] as! [String:Any];device["model"]=keyboard;device["name"]="\(keyboard.replacingOccurrences(of:"_",with:" ").capitalized) (preview)";state["connected"]=device
+            if keyboard=="wireless_voyager" {device["pid"]=0x1978;device["transport"]="bluetooth";device["bluetooth_id"]="preview";state["connected"]=device;state["devices"]=[device];state["protocol"]=6;state["batteries"]=["left":["level":84,"charging":false,"usb":false],"right":["level":71,"charging":true,"usb":true]]}
             value["state"]=state
             var draft=value["draft"] as! [String:Any]
-            draft["geometry"]=geometry;draft["document"]=["model":keyboard,"pid":keyboard=="moonlander" ? 0x1969:keyboard=="ergodox" ? 0x4974:0xc6ce,"layout":layout]
+            draft["geometry"]=geometry;draft["document"]=["model":keyboard,"pid":keyboard=="wireless_voyager" ? 0x1978:keyboard=="moonlander" ? 0x1969:keyboard=="ergodox" ? 0x4974:0xc6ce,"layout":layout]
             draft["bindings"]=[geometry.indices.map{_ in ["binding":["tap":"KC_A"]]}]
             value["draft"]=draft
         }

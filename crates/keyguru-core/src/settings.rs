@@ -80,6 +80,13 @@ pub fn config(d: &Draft) -> Result<String> {
             if value.is_null() || key == "pristine" {
                 continue;
             }
+            if matches!(key.as_str(), "qmk24" | "qmkCanary") {
+                ensure!(
+                    value.is_boolean(),
+                    "Invalid Oryx firmware generation preference"
+                );
+                continue; // Local builds already select the firmware25 source tree explicitly.
+            }
             // Oryx's language switches only filter its picker; native builds include headers for actual bindings.
             if [
                 "belgian",

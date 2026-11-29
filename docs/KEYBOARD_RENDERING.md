@@ -1,10 +1,11 @@
 # Keyboard rendering references
 
-Voyager, Moonlander, and ErgoDox EZ use measured vector contours from ZSA's printable drawings. Case boundaries, cap contours, key centers, non-square spacing, and rotations retain the source coordinates. The original PDFs and photographs are not bundled in the app.
+Voyager, Wireless Voyager, Moonlander, and ErgoDox EZ use measured vector contours from ZSA's printable drawings. Case boundaries, cap contours, key centers, non-square spacing, and rotations retain the source coordinates. The original PDFs and photographs are not bundled in the app.
 
 | Model | Source | Calibration |
 | --- | --- | --- |
 | Voyager | [ZSA printable drawing](https://www.zsa.io/assets/voyager/1-1.pdf), pages 3–4 | Exact outer case Béziers and all 52 cap contours. Thumb rotations are approximately ±28.568°, preserving the measured 18.27 mm thumb width and 27.67 mm long cap. |
+| Wireless Voyager | [ZSA printable drawing](https://www.zsa.io/assets/wireless-voyager/1-1.pdf), pages 3–4 | Both measured battery housings and all 52 cap contours. The battery cover joins the base plate at its shared edge. Independent model selection keeps the wired housing separate. |
 | Moonlander | [ZSA printable drawing](https://www.zsa.io/1-1.pdf), pages 4/3 | All 72 outer cap contours, including the asymmetric orange keys at approximately ±40.032°. Outer wall, LED windows, and inner tenting leg follow the drawing. Intentional closures described below. |
 | ErgoDox EZ | [ZSA printable drawing](https://ergodox-ez.com/static/1-1-ergodox.pdf), pages 3–4 | Exact outer case curves and all 76 cap contours, preserving rectangular caps, non-square pitch, and approximately ±23.483° thumbs. |
 | Planck EZ | [Original ZSA page, archived](https://web.archive.org/web/20230628015551id_/https://www.zsa.io/planck), [retirement notice](https://blog.zsa.io/2307-goodbye-planck-ez/) | Published 234 × 82 mm body dimensions; nominal 47-key geometry. No manufacturer blueprint found. Corner profile and cap placement remain approximations. |
@@ -32,7 +33,7 @@ python3 scripts/verify-keyboard-blueprints.py \
   --output-dir .impeccable/review/blueprints
 ```
 
-The verifier needs Pillow, NumPy, and PDFium in the development Python environment. Name the downloaded source files `voyager.pdf`, `moonlander.pdf`, and `ergodox.pdf`; their hashes must match the recorded sources. It renders the PDFs independently at 216 dpi and projects the native image onto each half at 45% opacity using the recorded registration, without fitting or stretching the result. The output includes all six overlays and `metrics.json`.
+The verifier needs Pillow, NumPy, and PDFium in the development Python environment. Name the downloaded source files `voyager.pdf`, `wireless_voyager.pdf`, `moonlander.pdf`, and `ergodox.pdf`; their hashes must match the recorded sources. It renders the PDFs independently at 216 dpi and projects the native image onto each half at 45% opacity using the recorded registration, without fitting or stretching the result. The output includes all eight overlays and `metrics.json`. `scripts/calibrate-wireless-voyager.py /path/to/wireless_voyager.pdf` reproduces the wireless measurements from the public PDF; regenerate shared geometry afterward.
 
 Raster checks compare filled native caps and case silhouettes against source paths, excluding translucent shadows and antialiased edges. At 162 pixels per unit, one pixel is approximately 0.118 mm. All cap and case comparisons pass the 98% intersection-over-union floor and the one-pixel boundary tolerance; ErgoDox's case has less than 0.003% unmatched raster pixels, below the 0.01% allowance. Native tests independently reproject every local path through its dimensions, rotation, and center at four scales, and check stale-service fallback, counts, and matrix identity handling.
 

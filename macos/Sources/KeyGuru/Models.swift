@@ -7,18 +7,35 @@ struct Keyboard: Decodable, Identifiable {
     let pid: Int
     let serial: String
     let connected: Bool
+    var transport:String? = nil
+    var bluetoothID:String? = nil
+    var presence:String? = nil
+    enum CodingKeys:String,CodingKey {case id,name,model,pid,serial,connected,transport,presence;case bluetoothID="bluetooth_id"}
+    var connectionName:String {transport=="bluetooth" ? "Bluetooth":"USB"}
 }
 
 struct ServiceConfig: Codable {
     var apiEnabled = false
     var autoConnect = false
+    var bluetoothEnabled = false
     var heatmapEnabled = false
     var smartLayersEnabled = false
     var smartLayers: [SmartRule] = []
     enum CodingKeys: String, CodingKey {
         case apiEnabled = "api_enabled", autoConnect = "auto_connect"
+        case bluetoothEnabled = "bluetooth_enabled"
         case heatmapEnabled = "heatmap_enabled", smartLayersEnabled = "smart_layers_enabled"
         case smartLayers = "smart_layers"
+    }
+    init() {}
+    init(from decoder:Decoder)throws {
+        let c=try decoder.container(keyedBy:CodingKeys.self)
+        apiEnabled=try c.decodeIfPresent(Bool.self,forKey:.apiEnabled) ?? false
+        autoConnect=try c.decodeIfPresent(Bool.self,forKey:.autoConnect) ?? false
+        bluetoothEnabled=try c.decodeIfPresent(Bool.self,forKey:.bluetoothEnabled) ?? false
+        heatmapEnabled=try c.decodeIfPresent(Bool.self,forKey:.heatmapEnabled) ?? false
+        smartLayersEnabled=try c.decodeIfPresent(Bool.self,forKey:.smartLayersEnabled) ?? false
+        smartLayers=try c.decodeIfPresent([SmartRule].self,forKey:.smartLayers) ?? []
     }
 }
 
@@ -85,6 +102,8 @@ struct KeyAction: Decodable {
         if code.hasPrefix("OSM(") {return "hand.raised"}
         if code.hasPrefix("QK_MOUSE_") || code.hasPrefix("KC_KB_VOLUME") || code.hasPrefix("NAVIGATOR_") {return code.contains("VOLUME") ? "speaker.wave.2":"computermouse"}
         if code.hasPrefix("KG_RGB_") || code=="RGB" {return "lightbulb"}
+        if ["BLE_MENU","BT_MENU"].contains(code) {return "antenna.radiowaves.left.and.right"}
+        if ["ZSA_SHIP_MODE","ZSA_SHP"].contains(code) {return "power"}
         return nil
     }
     var label: String {
@@ -94,7 +113,8 @@ struct KeyAction: Decodable {
         if let layer { return "\(code) \(layer)" }
         let names = ["KC_TRANSPARENT":"Transparent", "KC_TRNS":"Transparent", "KC_NO":"", "KC_SPACE":"Space", "KC_BSPACE":"Backspace", "KC_BSPC":"Backspace", "KC_ENTER":"Return", "KC_ENT":"Return", "KC_ESCAPE":"Esc", "KC_ESC":"Esc", "KC_LSHIFT":"Shift", "KC_LSFT":"Shift", "KC_RSHIFT":"Shift", "KC_RSFT":"Shift", "KC_LCTRL":"Ctrl", "KC_LCTL":"Ctrl", "KC_RCTRL":"Ctrl", "KC_RCTL":"Ctrl", "KC_LALT":"Option", "KC_RALT":"Option", "KC_LGUI":"Command", "KC_RGUI":"Command", "KC_LEFT":"Left", "KC_RIGHT":"Right", "KC_UP":"Up", "KC_DOWN":"Down", "KC_SCOLON":";", "KC_SCLN":";", "KC_QUOTE":"'", "KC_QUOT":"'", "KC_COMMA":",", "KC_COMM":",", "KC_DOT":".", "KC_SLASH":"/", "KC_SLSH":"/", "KC_MINUS":"−", "KC_MINS":"−", "KC_EQUAL":"=", "KC_EQL":"=", "KC_LBRACKET":"[", "KC_LBRC":"[", "KC_RBRACKET":"]", "KC_RBRC":"]", "KC_BSLASH":"\\", "KC_BSLS":"\\", "KC_GRAVE":"`", "KC_GRV":"`", "KC_TAB":"Tab", "KC_DELETE":"Del"]
         let aliases = ["KC_LEFT_GUI":"Command", "KC_RIGHT_GUI":"Command", "KC_LEFT_CTRL":"Ctrl", "KC_RIGHT_CTRL":"Ctrl", "KC_LEFT_SHIFT":"Shift", "KC_RIGHT_SHIFT":"Shift", "KC_LEFT_ALT":"Option", "KC_RIGHT_ALT":"Option", "CW_TOGG":"Caps Word"]
-        return names[code] ?? aliases[code] ?? code.replacingOccurrences(of: "KC_", with: "")
+        let wireless=["BLE_MENU":"Bluetooth","BT_MENU":"Bluetooth","ZSA_SHIP_MODE":"Power off","ZSA_SHP":"Power off"]
+        return names[code] ?? aliases[code] ?? wireless[code] ?? code.replacingOccurrences(of: "KC_", with: "")
     }
 }
 struct KeyModifier:Hashable {
@@ -178,8 +198,14 @@ struct KeyboardState: Decodable {
     let error: String?
     let foregroundApp: String?
     var navigator:NavigatorState? = nil
+    var connecting:Bool? = nil
+    var bluetoothError:String? = nil
+    var batteries:KeyboardBatteries? = nil
+    var model:String? = nil
+    var keyboardModel:String? {connected?.model ?? model}
     enum CodingKeys: String, CodingKey {
-        case devices, connected, firmware, `protocol`, paired, pairing, layer, pressed, heatmap, config, layout, geometry, error,navigator
+        case devices, connected, firmware, `protocol`, paired, pairing, layer, pressed, heatmap, config, layout, geometry, error,navigator,connecting,batteries,model
+        case bluetoothError="bluetooth_error"
         case foregroundApp = "foreground_app", layerKnown = "layer_known"
     }
     var layoutID: String? {
@@ -187,6 +213,8 @@ struct KeyboardState: Decodable {
         return parts.count == 2 ? String(parts[0]) : nil
     }
 }
+struct KeyboardBattery:Decodable {let level:Int?,charging:Bool?,usb:Bool?}
+struct KeyboardBatteries:Decodable {let left:KeyboardBattery,right:KeyboardBattery}
 struct NavigatorState:Decodable {
     let tracking:Bool,interfaces:Int,x:Int64,y:Int64,scrollX:Int64,scrollY:Int64,contacts:Int,buttons:[Int],reports:UInt64,trail:[[Double]],error:String?
     enum CodingKeys:String,CodingKey{case tracking,interfaces,x,y,contacts,buttons,reports,trail,error,scrollX="scroll_x",scrollY="scroll_y"}
@@ -262,7 +290,7 @@ struct EditorDocument: Decodable {
     var oryxIssue:String? = nil
     enum CodingKeys:String,CodingKey {case document,geometry,bindings,catalog,settings,buildIssue = "build_issue",canUndo = "can_undo",comboOutputs = "combo_outputs",oryxIssue = "oryx_issue"}
     var keyboard:KeyboardState {
-        KeyboardState(devices:[],connected:nil,firmware:document.layout.identity,protocol:nil,paired:false,pairing:[],layer:0,layerKnown:true,pressed:[],heatmap:[:],config:ServiceConfig(),layout:document.layout,geometry:geometry,error:nil,foregroundApp:nil)
+        KeyboardState(devices:[],connected:nil,firmware:document.layout.identity,protocol:nil,paired:false,pairing:[],layer:0,layerKnown:true,pressed:[],heatmap:[:],config:ServiceConfig(),layout:document.layout,geometry:geometry,error:nil,foregroundApp:nil,model:document.model)
     }
 }
 
@@ -286,7 +314,8 @@ struct WorkbenchState:Decodable {
     let localBuilds:Bool,hasDraft:Bool,job:FirmwareJob
     var flashing:Bool? = nil
     var oryxSync:Bool? = nil
+    var wireless:Bool? = nil
     var preparedFirmware:PreparedFirmware? = nil
-    enum CodingKeys:String,CodingKey {case job,localBuilds = "local_builds",hasDraft = "has_draft",flashing,oryxSync = "oryx_sync",preparedFirmware = "prepared_firmware"}
+    enum CodingKeys:String,CodingKey {case job,localBuilds = "local_builds",hasDraft = "has_draft",flashing,oryxSync = "oryx_sync",wireless,preparedFirmware = "prepared_firmware"}
 }
 struct PreparedFirmware:Decodable {let path:String,revision:String,layoutID:String,model:String,pid:Int;enum CodingKeys:String,CodingKey {case path,revision,model,pid,layoutID = "layout_id"}}

@@ -119,10 +119,19 @@ struct ContentView: View {
                     Button("Start Service") { Task { await model.start() } }.buttonStyle(.borderedProminent).tint(Theme.actionFill).foregroundStyle(.white).disabled(model.busy)
                 } else if let devices = model.state?.devices, !devices.isEmpty {
                     ForEach(devices) { device in
-                        Button("Connect \(device.name)") { Task { await model.perform(["op":"connect","id":device.id]) } }.buttonStyle(.borderedProminent).tint(Theme.actionFill).foregroundStyle(.white).disabled(model.busy)
+                        Button("Connect \(device.name) · \(device.connectionName)") { Task { await model.perform(["op":"connect","id":device.id]) } }.buttonStyle(.borderedProminent).tint(Theme.actionFill).foregroundStyle(.white).disabled(model.busy || model.state?.connecting==true)
                     }
                 } else {
                     Button("Scan for Keyboards") { Task { await model.perform(["op":"refresh"]) } }.disabled(model.busy)
+                }
+                if model.running {
+                    Toggle("Discover Bluetooth keyboards",isOn:configBinding(\.bluetoothEnabled)).toggleStyle(.switch).fixedSize().disabled(model.busy || model.reply?.workbench?.wireless != true)
+                    if model.reply?.workbench?.wireless != true {Text("Restart the background service to enable Bluetooth support.").font(.callout).foregroundStyle(.secondary)}
+                    if model.state?.config.bluetoothEnabled==true {
+                        Link("Pair in Bluetooth Settings…",destination:URL(string:"x-apple.systempreferences:com.apple.Bluetooth")!)
+                        Text("Wake your Wireless Voyager and pair it with this Mac before connecting.").font(.callout).foregroundStyle(.secondary)
+                    }
+                    if let error=model.state?.bluetoothError {Text(error).font(.callout).foregroundStyle(.secondary).fixedSize(horizontal:false,vertical:true)}
                 }
                 Link("Keyboard setup help",destination:URL(string:"https://www.zsa.io/keymapp")!)
             }
@@ -135,9 +144,9 @@ struct ContentView: View {
                 ContentUnavailableView {
                     Label("Pairing with \(state.connected?.name ?? "your keyboard")",systemImage:"keyboard")
                 } description: {
-                    Text(state.pairing.isEmpty ? "Waiting for the keyboard to finish its handshake. Close Keymapp or other tools using the board, then retry if needed." : "This firmware requests an older pairing sequence. KeyGuru supports automatic Oryx protocol 4 and 5 pairing; update the firmware on ZSA’s website.")
+                    Text(state.connecting==true ? "Connecting over Bluetooth. Keep the keyboard awake and nearby.":"Waiting for the keyboard to finish its handshake. Close other keyboard tools, then retry if needed.")
                 } actions: {
-                    Button("Pair Again") { Task { await model.perform(["op":"pair"]) } }.disabled(model.busy)
+                    Button("Pair Again") { Task { await model.perform(["op":"pair"]) } }.disabled(model.busy || state.connecting==true)
                     Button("Disconnect") { Task { await model.perform(["op":"disconnect"]) } }.disabled(model.busy)
                 }
             }
@@ -164,11 +173,12 @@ struct ContentView: View {
                 HStack(alignment:.top) {
                     VStack(alignment:.leading,spacing:5) {
                         Text(state.layout?.title ?? state.connected?.name ?? "Keyboard").font(.system(size:26,weight:.semibold,design:.rounded))
-                        Text(state.layerKnown ? "Connected · Layer \(state.layer)" : "Connected · Waiting for layer report").foregroundStyle(.secondary)
+                        Text(state.layerKnown ? "\(state.connected?.connectionName ?? "USB") · Layer \(state.layer)" : "Connected · Waiting for layer report").foregroundStyle(.secondary)
                     }
                     Spacer()
                     Button("Disconnect") { Task { await model.perform(["op":"disconnect"]) } }.disabled(model.busy)
                 }
+                if let batteries=state.batteries {BatteryStatus(batteries:batteries)}
                 HStack {
                     Picker("View layer",selection:$selectedLayer) {
                         Text("Follow keyboard").tag(Int?.none)
@@ -235,7 +245,7 @@ struct ContentView: View {
                 InlineColorPicker("Color",selection:$color).frame(maxWidth:380,alignment:.leading)
                 Picker("Apply to",selection:$led) {
                     Text("All keys").tag(-1)
-                    ForEach(0..<(state.connected?.model == "voyager" ? 52 : state.connected?.model == "moonlander" ? 72 : state.connected?.model == "planck" ? 47 : 76),id:\.self) { Text("LED \($0)").tag($0) }
+                    ForEach(0..<(state.connected?.model == "voyager" || state.connected?.model == "wireless_voyager" ? 52 : state.connected?.model == "moonlander" ? 72 : state.connected?.model == "planck" ? 47 : 76),id:\.self) { Text("LED \($0)").tag($0) }
                 }
                 HStack {
                     Button("Apply Color") {
@@ -313,6 +323,11 @@ struct ContentView: View {
                     Text("macOS needs permission to run KeyGuru in the background.").foregroundStyle(.secondary)
                 }
                 Toggle("Connect to a keyboard automatically",isOn:configBinding(\.autoConnect)).disabled(!model.running || model.busy)
+                Toggle("Discover Bluetooth keyboards",isOn:configBinding(\.bluetoothEnabled)).disabled(!model.running || model.busy || model.jobActive || model.reply?.workbench?.wireless != true)
+                if model.running && model.reply?.workbench?.wireless != true {Text("Restart the background service to enable Bluetooth support.").font(.callout).foregroundStyle(.secondary)}
+                Text("Bluetooth requires macOS permission. Pair your Wireless Voyager in Bluetooth Settings; the background service can reconnect while this app is closed.").font(.callout).foregroundStyle(.secondary)
+                Link("Bluetooth Settings…",destination:URL(string:"x-apple.systempreferences:com.apple.Bluetooth")!)
+                if let error=model.state?.bluetoothError {Text(error).foregroundStyle(.secondary)}
             }
             Section("ZSA API") {
                 Toggle("Enable Keymapp-compatible API",isOn:configBinding(\.apiEnabled)).disabled(!model.running || model.busy)
@@ -337,7 +352,7 @@ struct ContentView: View {
     }
     private func layoutURL(_ state:KeyboardState)->URL? {
         guard let device = state.connected, let id = state.layoutID else { return nil }
-        let geometry = device.model == "ergodox" ? "ergodox-ez" : device.model == "planck" ? "planck-ez" : device.model
+        let geometry = device.model == "ergodox" ? "ergodox-ez" : device.model == "planck" ? "planck-ez" : device.model.replacingOccurrences(of:"_",with:"-")
         return URL(string:"https://configure.zsa.io/\(geometry)/layouts/\(id)/latest/0")
     }
 }
