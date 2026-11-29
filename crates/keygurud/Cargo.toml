@@ -1,0 +1,30 @@
+[package]
+name = "keygurud"
+version.workspace = true
+edition.workspace = true
+default-run = "keygurud"
+
+[features]
+local-builds = ["keyguru-core/local-builds"]
+
+[dependencies]
+keyguru-core = { path = "../keyguru-core" }
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tonic = "0.12"
+prost = "0.13"
+tokio-stream = { version = "0.1", features = ["net"] }
+fs2 = "0.4"
+libc = "0.2"
+
+[build-dependencies]
+tonic-build = "0.12"
+protoc-bin-vendored = "3"
+
+[dev-dependencies]
+tempfile = "3"
+hyper-util = { version = "0.1", features = ["tokio"] }
+tower = { version = "0.4", features = ["util"] }
+

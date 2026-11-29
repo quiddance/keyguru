@@ -1,0 +1,20 @@
+[package]
+name = "keyguru-core"
+version.workspace = true
+edition.workspace = true
+
+[features]
+default = ["flashing"]
+flashing = ["dep:zapp-core", "dep:nusb"]
+local-builds = ["flashing"]
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+hidapi = "2"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
+zapp-core = { git = "https://github.com/zsa/zapp", rev = "a1be75837323001ad1ae8e5787d88cd33f2ccc46", optional = true }
+nusb = { version = "0.2", optional = true }
+md5 = "0.8.0"
+

@@ -1,0 +1,894 @@
+[
+  {
+    "group": "Tapping",
+    "key": "tappingTerm",
+    "title": "Tap / hold threshold",
+    "default": 200,
+    "define": "TAPPING_TERM",
+    "min": 50,
+    "max": 5000,
+    "unit": "ms",
+    "kind": "number",
+    "scale": 1,
+    "description": "How long a multi-action key waits before choosing its hold action."
+  },
+  {
+    "group": "Tapping",
+    "key": "flowTap",
+    "title": "Tap flow window",
+    "default": 0,
+    "define": "FLOW_TAP_TERM",
+    "min": 0,
+    "max": 1000,
+    "unit": "ms",
+    "kind": "number",
+    "scale": 1,
+    "description": "Prefer taps during fast typing. Zero disables Tap Flow."
+  },
+  {
+    "group": "One-shot Keys",
+    "key": "oneShotTimeout",
+    "title": "One-shot timeout",
+    "default": 0,
+    "define": "ONESHOT_TIMEOUT",
+    "min": 0,
+    "max": 8000,
+    "unit": "ms",
+    "kind": "number",
+    "scale": 1,
+    "description": "Release a one-shot modifier after this timeout. Zero waits for the next key."
+  },
+  {
+    "group": "One-shot Keys",
+    "key": "oneShotTapToggle",
+    "title": "One-shot tap count",
+    "default": 0,
+    "define": "ONESHOT_TAP_TOGGLE",
+    "min": 0,
+    "max": 10,
+    "unit": "",
+    "kind": "number",
+    "scale": 1,
+    "description": "Tap this many times to lock a one-shot modifier. Zero disables locking."
+  },
+  {
+    "group": "Dual-function Keys",
+    "key": "permissiveHold",
+    "title": "Permissive hold",
+    "default": false,
+    "define": "PERMISSIVE_HOLD",
+    "min": 0,
+    "max": 1,
+    "unit": "",
+    "kind": "flag",
+    "scale": 1,
+    "description": "Choose hold when another key is pressed and released during the tapping term."
+  },
+  {
+    "group": "Dual-function Keys",
+    "key": "holdOnOtherKeyPress",
+    "title": "Hold on another key press",
+    "default": false,
+    "define": "HOLD_ON_OTHER_KEY_PRESS",
+    "min": 0,
+    "max": 1,
+    "unit": "",
+    "kind": "flag",
+    "scale": 1,
+    "description": "Choose hold as soon as another key is pressed."
+  },
+  {
+    "group": "Dual-function Keys",
+    "key": "retroTapping",
+    "title": "Retro tapping",
+    "default": false,
+    "define": "RETRO_TAPPING",
+    "min": 0,
+    "max": 1,
+    "unit": "",
+    "kind": "flag",
+    "scale": 1,
+    "description": "Send a tap when a long-held key is released without another keypress."
+  },
+  {
+    "group": "Holding",
+    "key": "chordalHold",
+    "title": "Chordal hold",
+    "default": false,
+    "define": "CHORDAL_HOLD",
+    "min": 0,
+    "max": 1,
+    "unit": "",
+    "kind": "flag",
+    "scale": 1,
+    "description": "Prefer taps for rolling keypresses on the same hand."
+  },
+  {
+    "group": "Holding",
+    "key": "chordalHoldExcludeThumbs",
+    "title": "Exclude thumb keys from chordal hold",
+    "default": false,
+    "define": "",
+    "min": 0,
+    "max": 1,
+    "unit": "",
+    "kind": "flag",
+    "scale": 1,
+    "description": "Allow thumb keys to use their hold action independently of Chordal Hold."
+  },
+  {
+    "group": "Dual-function Keys",
+    "key": "tappingForceHold",
+    "title": "Always hold after a quick tap",
+    "default": false,
+    "define": "",
+    "min": 0,
+    "max": 1,
+    "unit": "",
+    "kind": "flag",
+    "scale": 1,
+    "description": "After a recent tap, holding the key uses its hold action instead of repeating."
+  },
+  {
+    "group": "Dual-function Keys",
+    "key": "legacyDualFunctionDances",
+    "title": "Use tap dance for dual-function keys",
+    "default": false,
+    "define": "",
+    "min": 0,
+    "max": 1,
+    "unit": "",
+    "kind": "flag",
+    "scale": 1,
+    "description": "Use the older two-action tap-dance interpretation."
+  },
+  {
+    "group": "Holding",
+    "key": "ambidexLT",
+    "title": "Allow held layer keys on destination layers",
+    "default": false,
+    "define": "",
+    "min": 0,
+    "max": 1,
+    "unit": "",
+    "kind": "flag",
+    "scale": 1,
+    "description": "Allow a layer-switch key\u2019s position to be assigned on its destination layer."
+  },
+  {
+    "group": "Tapping",
+    "key": "dancesTapAction",
+    "title": "Prefer tap action when a dance is interrupted",
+    "default": true,
+    "define": "",
+    "min": 0,
+    "max": 1,
+    "unit": "",
+    "kind": "flag",
+    "scale": 1,
+    "description": "Prefer the tap action when rolling over a tap-hold tap dance."
+  },
+  {
+    "group": "Tapping",
+    "key": "perKeyTappingTerm",
+    "title": "Per-key timing",
+    "default": false,
+    "define": "",
+    "min": 0,
+    "max": 1,
+    "unit": "",
+    "kind": "flag",
+    "scale": 1,
+    "description": "Allow individual keys to override the global tapping term."
+  },
+  {
+    "group": "Combos",
+    "key": "comboTerm",
+    "title": "Combo window",
+    "default": 50,
+    "define": "COMBO_TERM",
+    "min": 10,
+    "max": 1000,
+    "unit": "ms",
+    "kind": "number",
+    "scale": 1,
+    "description": "Maximum interval between keys in a combo."
+  },
+  {
+    "group": "Combos",
+    "key": "layerIndependentCombos",
+    "title": "Combos work on every layer",
+    "default": false,
+    "define": "",
+    "min": 0,
+    "max": 1,
+    "unit": "",
+    "kind": "flag",
+    "scale": 1,
+    "description": "Allow combos on any layer."
+  },
+  {
+    "group": "Debounce",
+    "key": "debounce",
+    "title": "Debounce",
+    "default": 5,
+    "define": "DEBOUNCE",
+    "min": 0,
+    "max": 50,
+    "unit": "ms",
+    "kind": "number",
+    "scale": 1,
+    "description": "Ignore electrical switch chatter for this interval."
+  },
+  {
+    "group": "Hardware",
+    "key": "wakeupDelay",
+    "title": "Wake-up delay",
+    "default": 0,
+    "define": "USB_SUSPEND_WAKEUP_DELAY",
+    "min": 0,
+    "max": 500,
+    "unit": "ms",
+    "kind": "number",
+    "scale": 1,
+    "description": "Wait before sending keys after the computer wakes."
+  },
+  {
+    "group": "Hardware",
+    "key": "layerLockIdleTimeout",
+    "title": "Layer lock idle timeout",
+    "default": 0,
+    "define": "LAYER_LOCK_IDLE_TIMEOUT",
+    "min": 0,
+    "max": 360,
+    "unit": "seconds",
+    "kind": "number",
+    "scale": 1000,
+    "description": "Release locked layers after inactivity. Zero keeps them locked."
+  },
+  {
+    "group": "Hardware",
+    "key": "disableNKRO",
+    "title": "Disable N-key rollover",
+    "default": false,
+    "define": "",
+    "min": 0,
+    "max": 1,
+    "unit": "",
+    "kind": "flag",
+    "scale": 1,
+    "description": "Use standard rollover for hosts that do not support N-key rollover."
+  },
+  {
+    "group": "Hardware",
+    "key": "lowPollingRate",
+    "title": "Slower USB polling",
+    "default": false,
+    "define": "",
+    "min": 0,
+    "max": 1,
+    "unit": "",
+    "kind": "flag",
+    "scale": 1,
+    "description": "Use a slower USB polling rate for compatibility."
+  },
+  {
+    "group": "Hardware",
+    "key": "disableUsbStartupCheck",
+    "title": "Skip USB startup check",
+    "default": false,
+    "define": "NO_USB_STARTUP_CHECK",
+    "min": 0,
+    "max": 1,
+    "unit": "",
+    "kind": "flag",
+    "scale": 1,
+    "description": "Skip the USB check during keyboard startup."
+  },
+  {
+    "group": "Hardware",
+    "key": "liveTraining",
+    "title": "Allow Oryx / KeyGuru connection",
+    "default": true,
+    "define": "",
+    "min": 0,
+    "max": 1,
+    "unit": "",
+    "kind": "flag",
+    "scale": 1,
+    "description": "Keep the keyboard\u2019s connection to Oryx and KeyGuru available."
+  },
+  {
+    "group": "Hardware",
+    "key": "enableDynamicMacros",
+    "title": "Dynamic macro recording",
+    "default": false,
+    "define": "",
+    "min": 0,
+    "max": 1,
+    "unit": "",
+    "kind": "flag",
+    "scale": 1,
+    "description": "Allow recording and replaying macros on the keyboard."
+  },
+  {
+    "group": "Hardware",
+    "key": "enableSpaceCadet",
+    "title": "Space Cadet keys",
+    "default": false,
+    "define": "",
+    "min": 0,
+    "max": 1,
+    "unit": "",
+    "kind": "flag",
+    "scale": 1,
+    "description": "Enable modifiers that send parentheses when tapped."
+  },
+  {
+    "group": "Hardware",
+    "key": "capsLockStatus",
+    "title": "Caps Lock indicator",
+    "default": false,
+    "define": "CAPS_LOCK_STATUS",
+    "min": 0,
+    "max": 1,
+    "unit": "",
+    "kind": "flag",
+    "scale": 1,
+    "description": "Show Caps Lock state with the keyboard\u2019s status lights."
+  },
+  {
+    "group": "Navigator",
+    "key": "enableNavigator",
+    "title": "Navigator support",
+    "default": false,
+    "define": "",
+    "min": 0,
+    "max": 1,
+    "unit": "",
+    "kind": "flag",
+    "scale": 1,
+    "description": "Include support for an attached ZSA Navigator."
+  },
+  {
+    "group": "Auto Shift",
+    "key": "autoshift",
+    "title": "Enable Auto Shift",
+    "default": false,
+    "define": "",
+    "min": 0,
+    "max": 1,
+    "unit": "",
+    "kind": "flag",
+    "scale": 1,
+    "description": "Hold an ordinary key to send its shifted character."
+  },
+  {
+    "group": "Auto Shift",
+    "key": "autoshiftTimeout",
+    "title": "Shift threshold",
+    "default": 175,
+    "define": "AUTO_SHIFT_TIMEOUT",
+    "min": 50,
+    "max": 1000,
+    "unit": "ms",
+    "kind": "number",
+    "scale": 1,
+    "description": "How long to hold a key before Auto Shift activates."
+  },
+  {
+    "group": "Auto Shift",
+    "key": "autoshiftModifiers",
+    "title": "Allow modifier chords",
+    "default": false,
+    "define": "AUTO_SHIFT_MODIFIERS",
+    "min": 0,
+    "max": 1,
+    "unit": "",
+    "kind": "flag",
+    "scale": 1,
+    "description": "Allow Auto Shift while other modifiers are held."
+  },
+  {
+    "group": "Auto Shift",
+    "key": "autoshiftEnableSpecial",
+    "title": "Punctuation",
+    "default": true,
+    "define": "NO_AUTO_SHIFT_SPECIAL",
+    "min": 0,
+    "max": 1,
+    "unit": "",
+    "kind": "inverted_flag",
+    "scale": 1,
+    "description": "Apply Auto Shift to punctuation and symbols."
+  },
+  {
+    "group": "Auto Shift",
+    "key": "autoshiftEnableNumeric",
+    "title": "Numbers",
+    "default": true,
+    "define": "NO_AUTO_SHIFT_NUMERIC",
+    "min": 0,
+    "max": 1,
+    "unit": "",
+    "kind": "inverted_flag",
+    "scale": 1,
+    "description": "Apply Auto Shift to number keys."
+  },
+  {
+    "group": "Auto Shift",
+    "key": "autoshiftEnableAlpha",
+    "title": "Letters",
+    "default": true,
+    "define": "NO_AUTO_SHIFT_ALPHA",
+    "min": 0,
+    "max": 1,
+    "unit": "",
+    "kind": "inverted_flag",
+    "scale": 1,
+    "description": "Apply Auto Shift to letters."
+  },
+  {
+    "group": "Auto Shift",
+    "key": "autoshiftEnableTab",
+    "title": "Tab",
+    "default": true,
+    "define": "NO_AUTO_SHIFT_TAB",
+    "min": 0,
+    "max": 1,
+    "unit": "",
+    "kind": "inverted_flag",
+    "scale": 1,
+    "description": "Allow holding Tab to send Shift-Tab."
+  },
+  {
+    "group": "Mouse Keys",
+    "key": "mouseInterval",
+    "title": "Movement interval",
+    "default": 20,
+    "define": "MOUSEKEY_INTERVAL",
+    "min": 1,
+    "max": 100,
+    "unit": "",
+    "kind": "number",
+    "scale": 1,
+    "description": "Adjust the speed or timing of keyboard-controlled pointer movement."
+  },
+  {
+    "group": "Mouse Keys",
+    "key": "mouseDelay",
+    "title": "Movement delay",
+    "default": 10,
+    "define": "MOUSEKEY_DELAY",
+    "min": 0,
+    "max": 1000,
+    "unit": "",
+    "kind": "number",
+    "scale": 1,
+    "description": "Adjust the speed or timing of keyboard-controlled pointer movement."
+  },
+  {
+    "group": "Mouse Keys",
+    "key": "mouseMaxSpeed",
+    "title": "Maximum speed",
+    "default": 10,
+    "define": "MOUSEKEY_MAX_SPEED",
+    "min": 1,
+    "max": 30,
+    "unit": "",
+    "kind": "number",
+    "scale": 1,
+    "description": "Adjust the speed or timing of keyboard-controlled pointer movement."
+  },
+  {
+    "group": "Mouse Keys",
+    "key": "mouseTimeToMax",
+    "title": "Time to maximum speed",
+    "default": 30,
+    "define": "MOUSEKEY_TIME_TO_MAX",
+    "min": 1,
+    "max": 200,
+    "unit": "",
+    "kind": "number",
+    "scale": 1,
+    "description": "Adjust the speed or timing of keyboard-controlled pointer movement."
+  },
+  {
+    "group": "Mouse Keys",
+    "key": "mouseWheelInterval",
+    "title": "Scroll interval",
+    "default": 80,
+    "define": "MOUSEKEY_WHEEL_INTERVAL",
+    "min": 1,
+    "max": 500,
+    "unit": "",
+    "kind": "number",
+    "scale": 1,
+    "description": "Adjust the speed or timing of keyboard-controlled pointer movement."
+  },
+  {
+    "group": "Mouse Keys",
+    "key": "mouseWheelDelay",
+    "title": "Scroll delay",
+    "default": 400,
+    "define": "MOUSEKEY_WHEEL_DELAY",
+    "min": 0,
+    "max": 1000,
+    "unit": "",
+    "kind": "number",
+    "scale": 1,
+    "description": "Adjust the speed or timing of keyboard-controlled pointer movement."
+  },
+  {
+    "group": "Mouse Keys",
+    "key": "mouseWheelMaxSpeed",
+    "title": "Maximum scroll speed",
+    "default": 8,
+    "define": "MOUSEKEY_WHEEL_MAX_SPEED",
+    "min": 1,
+    "max": 30,
+    "unit": "",
+    "kind": "number",
+    "scale": 1,
+    "description": "Adjust the speed or timing of keyboard-controlled pointer movement."
+  },
+  {
+    "group": "Mouse Keys",
+    "key": "mouseWheelTimeToMaxSpeed",
+    "title": "Time to maximum scroll speed",
+    "default": 40,
+    "define": "MOUSEKEY_WHEEL_TIME_TO_MAX",
+    "min": 1,
+    "max": 200,
+    "unit": "",
+    "kind": "number",
+    "scale": 1,
+    "description": "Adjust the speed or timing of keyboard-controlled pointer movement."
+  },
+  {
+    "group": "Lighting",
+    "key": "rgbTimeout",
+    "title": "Turn lighting off after inactivity",
+    "default": 0,
+    "define": "RGB_MATRIX_TIMEOUT",
+    "min": 0,
+    "max": 60,
+    "unit": "minutes",
+    "kind": "number",
+    "scale": 60000,
+    "description": "Turn lighting off after inactivity. Zero leaves it on."
+  },
+  {
+    "group": "Lighting",
+    "key": "rgbHueStep",
+    "title": "Hue adjustment step",
+    "default": 8,
+    "define": "RGB_MATRIX_HUE_STEP",
+    "min": 1,
+    "max": 50,
+    "unit": "",
+    "kind": "number",
+    "scale": 1,
+    "description": "Change hue by this amount with each lighting keypress."
+  },
+  {
+    "group": "Lighting",
+    "key": "rgbBriStep",
+    "title": "Brightness adjustment step",
+    "default": 16,
+    "define": "RGB_MATRIX_VAL_STEP",
+    "min": 1,
+    "max": 50,
+    "unit": "",
+    "kind": "number",
+    "scale": 1,
+    "description": "Change brightness by this amount with each lighting keypress."
+  },
+  {
+    "group": "Lighting",
+    "key": "rgbUsbSuspend",
+    "title": "Turn lighting off during sleep",
+    "default": true,
+    "define": "RGB_MATRIX_SLEEP",
+    "min": 0,
+    "max": 1,
+    "unit": "",
+    "kind": "flag",
+    "scale": 1,
+    "description": "Turn lighting off while the USB host is suspended."
+  },
+  {
+    "key": "tapCodeDelay",
+    "title": "Media-key compatibility delay",
+    "group": "Tapping",
+    "description": "Add a short delay between generated key presses and releases for hosts that miss media keys.",
+    "default": false,
+    "define": "",
+    "min": 0,
+    "max": 1,
+    "unit": "",
+    "kind": "flag",
+    "scale": 1
+  },
+  {
+    "key": "stenography",
+    "title": "Enable stenography",
+    "group": "Stenography",
+    "description": "Include stenography keycodes and a serial protocol for software such as Plover.",
+    "default": false,
+    "define": "",
+    "min": 0,
+    "max": 1,
+    "unit": "",
+    "kind": "flag",
+    "scale": 1
+  },
+  {
+    "key": "geminipr",
+    "title": "Use GeminiPR protocol",
+    "group": "Stenography",
+    "description": "Use GeminiPR instead of TX Bolt. Requires stenography to be enabled.",
+    "default": false,
+    "define": "",
+    "min": 0,
+    "max": 1,
+    "unit": "",
+    "kind": "flag",
+    "scale": 1
+  },
+  {
+    "key": "disabledAnimations",
+    "title": "Lighting effects",
+    "group": "Lighting",
+    "description": "Choose which effects are included in the firmware. Uncheck unused effects to reduce its size.",
+    "default": [],
+    "define": "",
+    "min": 0,
+    "max": 48,
+    "unit": "",
+    "kind": "effects",
+    "scale": 1,
+    "options": [
+      {
+        "id": "alphaMods",
+        "title": "Alpha Mods",
+        "define": "ENABLE_RGB_MATRIX_ALPHAS_MODS"
+      },
+      {
+        "id": "gradientUpDown",
+        "title": "Gradient Up/Down",
+        "define": "ENABLE_RGB_MATRIX_GRADIENT_UP_DOWN"
+      },
+      {
+        "id": "gradientLeftRight",
+        "title": "Gradient Left/Right",
+        "define": "ENABLE_RGB_MATRIX_GRADIENT_LEFT_RIGHT"
+      },
+      {
+        "id": "breathing",
+        "title": "Breathing",
+        "define": "ENABLE_RGB_MATRIX_BREATHING"
+      },
+      {
+        "id": "bandSat",
+        "title": "Saturation Band",
+        "define": "ENABLE_RGB_MATRIX_BAND_SAT"
+      },
+      {
+        "id": "bandHue",
+        "title": "Hue Band",
+        "define": "ENABLE_RGB_MATRIX_BAND_VAL"
+      },
+      {
+        "id": "spinBandSat",
+        "title": "Saturation Spinning Pinwheel",
+        "define": "ENABLE_RGB_MATRIX_BAND_PINWHEEL_SAT"
+      },
+      {
+        "id": "spinBandHue",
+        "title": "Hue Spinning Pinwheel",
+        "define": "ENABLE_RGB_MATRIX_BAND_PINWHEEL_VAL"
+      },
+      {
+        "id": "spiralSat",
+        "title": "Saturation Spiral",
+        "define": "ENABLE_RGB_MATRIX_BAND_SPIRAL_SAT"
+      },
+      {
+        "id": "spiralVal",
+        "title": "Brightness Spiral",
+        "define": "ENABLE_RGB_MATRIX_BAND_SPIRAL_VAL"
+      },
+      {
+        "id": "cycleAll",
+        "title": "Full Hue Gradient",
+        "define": "ENABLE_RGB_MATRIX_CYCLE_ALL"
+      },
+      {
+        "id": "cycleLeftRight",
+        "title": "Left to Right Gradient",
+        "define": "ENABLE_RGB_MATRIX_CYCLE_LEFT_RIGHT"
+      },
+      {
+        "id": "cycleUpDown",
+        "title": "Up-Down Gradient",
+        "define": "ENABLE_RGB_MATRIX_CYCLE_UP_DOWN"
+      },
+      {
+        "id": "rainbowChevron",
+        "title": "Chevron Gradient",
+        "define": "ENABLE_RGB_MATRIX_RAINBOW_MOVING_CHEVRON"
+      },
+      {
+        "id": "cycleOutIn",
+        "title": "Out-In Gradient",
+        "define": "ENABLE_RGB_MATRIX_CYCLE_OUT_IN"
+      },
+      {
+        "id": "cycleOutInDual",
+        "title": "Out-In Dual Gradient",
+        "define": "ENABLE_RGB_MATRIX_CYCLE_OUT_IN_DUAL"
+      },
+      {
+        "id": "cyclePinwheel",
+        "title": "Centered Pinwheel",
+        "define": "ENABLE_RGB_MATRIX_CYCLE_PINWHEEL"
+      },
+      {
+        "id": "cycleSpiral",
+        "title": "Centered Spiral",
+        "define": "ENABLE_RGB_MATRIX_CYCLE_SPIRAL"
+      },
+      {
+        "id": "dualBeacon",
+        "title": "Full Centered Gradient",
+        "define": "ENABLE_RGB_MATRIX_DUAL_BEACON"
+      },
+      {
+        "id": "rainbowBeacon",
+        "title": "Tighter Centered Gradient",
+        "define": "ENABLE_RGB_MATRIX_RAINBOW_BEACON"
+      },
+      {
+        "id": "rainbowPinwheels",
+        "title": "Pinwheels on Each Half",
+        "define": "ENABLE_RGB_MATRIX_RAINBOW_PINWHEELS"
+      },
+      {
+        "id": "flowerBlooming",
+        "title": "Flower Blooming",
+        "define": "ENABLE_RGB_MATRIX_FLOWER_BLOOMING"
+      },
+      {
+        "id": "raindrops",
+        "title": "Raindrops",
+        "define": "ENABLE_RGB_MATRIX_RAINDROPS"
+      },
+      {
+        "id": "jellybeansRaindrops",
+        "title": "Jellybean Raindrops",
+        "define": "ENABLE_RGB_MATRIX_JELLYBEAN_RAINDROPS"
+      },
+      {
+        "id": "hueBreathing",
+        "title": "Hue Breathing",
+        "define": "ENABLE_RGB_MATRIX_HUE_BREATHING"
+      },
+      {
+        "id": "pendulum",
+        "title": "Pendulum",
+        "define": "ENABLE_RGB_MATRIX_HUE_PENDULUM"
+      },
+      {
+        "id": "wave",
+        "title": "Wave",
+        "define": "ENABLE_RGB_MATRIX_HUE_WAVE"
+      },
+      {
+        "id": "pixelFractal",
+        "title": "Pixel Fractal",
+        "define": "ENABLE_RGB_MATRIX_PIXEL_FRACTAL"
+      },
+      {
+        "id": "pixelFlow",
+        "title": "Pulsating Flow",
+        "define": "ENABLE_RGB_MATRIX_PIXEL_FLOW"
+      },
+      {
+        "id": "pixelRain",
+        "title": "Pixel Rain",
+        "define": "ENABLE_RGB_MATRIX_PIXEL_RAIN"
+      },
+      {
+        "id": "typingHeatmap",
+        "title": "Typing Heatmap",
+        "define": "ENABLE_RGB_MATRIX_TYPING_HEATMAP"
+      },
+      {
+        "id": "digitalRain",
+        "title": "Digital Rain",
+        "define": "ENABLE_RGB_MATRIX_DIGITAL_RAIN"
+      },
+      {
+        "id": "reactiveSimple",
+        "title": "Reactive Simple",
+        "define": "ENABLE_RGB_MATRIX_SOLID_REACTIVE_SIMPLE"
+      },
+      {
+        "id": "reactive",
+        "title": "Reactive",
+        "define": "ENABLE_RGB_MATRIX_SOLID_REACTIVE"
+      },
+      {
+        "id": "reactiveWide",
+        "title": "Reactive Wide",
+        "define": "ENABLE_RGB_MATRIX_SOLID_REACTIVE_WIDE"
+      },
+      {
+        "id": "reactiveMultiwide",
+        "title": "Reactive Multiwide",
+        "define": "ENABLE_RGB_MATRIX_SOLID_REACTIVE_MULTIWIDE"
+      },
+      {
+        "id": "reactiveCross",
+        "title": "Reactive Cross",
+        "define": "ENABLE_RGB_MATRIX_SOLID_REACTIVE_CROSS"
+      },
+      {
+        "id": "reactiveMulticross",
+        "title": "Reactive Multicross",
+        "define": "ENABLE_RGB_MATRIX_SOLID_REACTIVE_MULTICROSS"
+      },
+      {
+        "id": "reactiveNexus",
+        "title": "Reactive Nexus",
+        "define": "ENABLE_RGB_MATRIX_SOLID_REACTIVE_NEXUS"
+      },
+      {
+        "id": "reactiveMultinexus",
+        "title": "Reactive Multinexus",
+        "define": "ENABLE_RGB_MATRIX_SOLID_REACTIVE_MULTINEXUS"
+      },
+      {
+        "id": "reactiveSplash",
+        "title": "Reactive Splash",
+        "define": "ENABLE_RGB_MATRIX_SPLASH"
+      },
+      {
+        "id": "reactiveMultisplash",
+        "title": "Reactive Multisplash",
+        "define": "ENABLE_RGB_MATRIX_MULTISPLASH"
+      },
+      {
+        "id": "reactiveSolidSplash",
+        "title": "Reactive Solid Splash",
+        "define": "ENABLE_RGB_MATRIX_SOLID_SPLASH"
+      },
+      {
+        "id": "reactiveSolidMultisplash",
+        "title": "Reactive Solid Multisplash",
+        "define": "ENABLE_RGB_MATRIX_SOLID_MULTISPLASH"
+      },
+      {
+        "id": "starlight",
+        "title": "Starlight",
+        "define": "ENABLE_RGB_MATRIX_STARLIGHT"
+      },
+      {
+        "id": "starlightDualHue",
+        "title": "Starlight Dual Hue",
+        "define": "ENABLE_RGB_MATRIX_STARLIGHT_DUAL_HUE"
+      },
+      {
+        "id": "starlightDualSat",
+        "title": "Starlight Dual Saturation",
+        "define": "ENABLE_RGB_MATRIX_STARLIGHT_DUAL_SAT"
+      },
+      {
+        "id": "riverflow",
+        "title": "Riverflow",
+        "define": "ENABLE_RGB_MATRIX_RIVERFLOW"
+      }
+    ]
+  }
+]

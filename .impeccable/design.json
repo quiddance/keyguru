@@ -1,0 +1,416 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-18T15:48:22Z",
+  "title": "Design System: KeyGuru",
+  "extensions": {
+    "colorMeta": {
+      "action-light": {
+        "role": "primary",
+        "displayName": "Burnt Tangerine",
+        "tonalRamp": [
+          "oklch(15.00% 0.07826 38.72)",
+          "oklch(26.00% 0.12584 38.72)",
+          "oklch(38.00% 0.15818 38.72)",
+          "oklch(50.00% 0.17159 38.72)",
+          "oklch(62.00% 0.16606 38.72)",
+          "oklch(74.00% 0.14164 38.72)",
+          "oklch(85.00% 0.10229 38.72)",
+          "oklch(95.00% 0.04864 38.72)"
+        ]
+      },
+      "action-dark": {
+        "role": "primary",
+        "displayName": "Luminous Apricot",
+        "tonalRamp": [
+          "oklch(15.00% 0.05964 61.67)",
+          "oklch(26.00% 0.09590 61.67)",
+          "oklch(38.00% 0.12053 61.67)",
+          "oklch(50.00% 0.13075 61.67)",
+          "oklch(62.00% 0.12654 61.67)",
+          "oklch(74.00% 0.10793 61.67)",
+          "oklch(85.00% 0.07794 61.67)",
+          "oklch(95.00% 0.03707 61.67)"
+        ]
+      },
+      "action-fill": {
+        "role": "primary",
+        "displayName": "Burnt Tangerine Fill",
+        "tonalRamp": [
+          "oklch(15.00% 0.07848 38.62)",
+          "oklch(26.00% 0.12618 38.62)",
+          "oklch(38.00% 0.15861 38.62)",
+          "oklch(50.00% 0.17205 38.62)",
+          "oklch(62.00% 0.16651 38.62)",
+          "oklch(74.00% 0.14202 38.62)",
+          "oklch(85.00% 0.10256 38.62)",
+          "oklch(95.00% 0.04877 38.62)"
+        ]
+      },
+      "apricot": {
+        "role": "primary",
+        "displayName": "Apricot Keycap",
+        "tonalRamp": [
+          "oklch(15.00% 0.05986 61.42)",
+          "oklch(26.00% 0.09626 61.42)",
+          "oklch(38.00% 0.12099 61.42)",
+          "oklch(50.00% 0.13124 61.42)",
+          "oklch(62.00% 0.12702 61.42)",
+          "oklch(74.00% 0.10834 61.42)",
+          "oklch(85.00% 0.07824 61.42)",
+          "oklch(95.00% 0.03721 61.42)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Deep Teal Ink",
+        "tonalRamp": [
+          "oklch(15.00% 0.01966 207.55)",
+          "oklch(26.00% 0.03161 207.55)",
+          "oklch(38.00% 0.03973 207.55)",
+          "oklch(50.00% 0.04310 207.55)",
+          "oklch(62.00% 0.04171 207.55)",
+          "oklch(74.00% 0.03558 207.55)",
+          "oklch(85.00% 0.02569 207.55)",
+          "oklch(95.00% 0.01222 207.55)"
+        ]
+      },
+      "canvas-light": {
+        "role": "neutral",
+        "displayName": "Warm Paper Canvas",
+        "tonalRamp": [
+          "oklch(15.00% 0.00305 97.35)",
+          "oklch(26.00% 0.00490 97.35)",
+          "oklch(38.00% 0.00616 97.35)",
+          "oklch(50.00% 0.00668 97.35)",
+          "oklch(62.00% 0.00647 97.35)",
+          "oklch(74.00% 0.00551 97.35)",
+          "oklch(85.00% 0.00398 97.35)",
+          "oklch(95.00% 0.00189 97.35)"
+        ]
+      },
+      "canvas-dark": {
+        "role": "neutral",
+        "displayName": "Deep Teal Canvas",
+        "tonalRamp": [
+          "oklch(15.00% 0.01426 205.75)",
+          "oklch(26.00% 0.02292 205.75)",
+          "oklch(38.00% 0.02881 205.75)",
+          "oklch(50.00% 0.03126 205.75)",
+          "oklch(62.00% 0.03025 205.75)",
+          "oklch(74.00% 0.02580 205.75)",
+          "oklch(85.00% 0.01863 205.75)",
+          "oklch(95.00% 0.00886 205.75)"
+        ]
+      },
+      "sidebar-light": {
+        "role": "neutral",
+        "displayName": "Pale Mint Sidebar",
+        "tonalRamp": [
+          "oklch(15.00% 0.00541 170.26)",
+          "oklch(26.00% 0.00869 170.26)",
+          "oklch(38.00% 0.01093 170.26)",
+          "oklch(50.00% 0.01185 170.26)",
+          "oklch(62.00% 0.01147 170.26)",
+          "oklch(74.00% 0.00978 170.26)",
+          "oklch(85.00% 0.00707 170.26)",
+          "oklch(95.00% 0.00336 170.26)"
+        ]
+      },
+      "sidebar-dark": {
+        "role": "neutral",
+        "displayName": "Inky Teal Sidebar",
+        "tonalRamp": [
+          "oklch(15.00% 0.01348 210.52)",
+          "oklch(26.00% 0.02167 210.52)",
+          "oklch(38.00% 0.02724 210.52)",
+          "oklch(50.00% 0.02955 210.52)",
+          "oklch(62.00% 0.02860 210.52)",
+          "oklch(74.00% 0.02439 210.52)",
+          "oklch(85.00% 0.01762 210.52)",
+          "oklch(95.00% 0.00838 210.52)"
+        ]
+      },
+      "plate-light": {
+        "role": "neutral",
+        "displayName": "Soft Sage Plate",
+        "tonalRamp": [
+          "oklch(15.00% 0.00683 158.23)",
+          "oklch(26.00% 0.01099 158.23)",
+          "oklch(38.00% 0.01381 158.23)",
+          "oklch(50.00% 0.01498 158.23)",
+          "oklch(62.00% 0.01450 158.23)",
+          "oklch(74.00% 0.01237 158.23)",
+          "oklch(85.00% 0.00893 158.23)",
+          "oklch(95.00% 0.00425 158.23)"
+        ]
+      },
+      "plate-dark": {
+        "role": "neutral",
+        "displayName": "Teal Keyboard Plate",
+        "tonalRamp": [
+          "oklch(15.00% 0.01839 202.93)",
+          "oklch(26.00% 0.02957 202.93)",
+          "oklch(38.00% 0.03717 202.93)",
+          "oklch(50.00% 0.04032 202.93)",
+          "oklch(62.00% 0.03903 202.93)",
+          "oklch(74.00% 0.03329 202.93)",
+          "oklch(85.00% 0.02404 202.93)",
+          "oklch(95.00% 0.01143 202.93)"
+        ]
+      },
+      "key-face-light": {
+        "role": "neutral",
+        "displayName": "Cream Key Face",
+        "tonalRamp": [
+          "oklch(15.00% 0.00815 89.35)",
+          "oklch(26.00% 0.01310 89.35)",
+          "oklch(38.00% 0.01647 89.35)",
+          "oklch(50.00% 0.01786 89.35)",
+          "oklch(62.00% 0.01729 89.35)",
+          "oklch(74.00% 0.01474 89.35)",
+          "oklch(85.00% 0.01065 89.35)",
+          "oklch(95.00% 0.00506 89.35)"
+        ]
+      },
+      "key-face-dark": {
+        "role": "neutral",
+        "displayName": "Muted Teal Key Face",
+        "tonalRamp": [
+          "oklch(15.00% 0.02073 203.98)",
+          "oklch(26.00% 0.03333 203.98)",
+          "oklch(38.00% 0.04189 203.98)",
+          "oklch(50.00% 0.04544 203.98)",
+          "oklch(62.00% 0.04398 203.98)",
+          "oklch(74.00% 0.03751 203.98)",
+          "oklch(85.00% 0.02709 203.98)",
+          "oklch(95.00% 0.01288 203.98)"
+        ]
+      },
+      "key-shade-light": {
+        "role": "neutral",
+        "displayName": "Warm Cream Shade",
+        "tonalRamp": [
+          "oklch(15.00% 0.01229 85.67)",
+          "oklch(26.00% 0.01976 85.67)",
+          "oklch(38.00% 0.02484 85.67)",
+          "oklch(50.00% 0.02695 85.67)",
+          "oklch(62.00% 0.02608 85.67)",
+          "oklch(74.00% 0.02224 85.67)",
+          "oklch(85.00% 0.01606 85.67)",
+          "oklch(95.00% 0.00764 85.67)"
+        ]
+      },
+      "key-shade-dark": {
+        "role": "neutral",
+        "displayName": "Deep Teal Shade",
+        "tonalRamp": [
+          "oklch(15.00% 0.01745 205.96)",
+          "oklch(26.00% 0.02805 205.96)",
+          "oklch(38.00% 0.03526 205.96)",
+          "oklch(50.00% 0.03825 205.96)",
+          "oklch(62.00% 0.03702 205.96)",
+          "oklch(74.00% 0.03157 205.96)",
+          "oklch(85.00% 0.02280 205.96)",
+          "oklch(95.00% 0.01084 205.96)"
+        ]
+      },
+      "key-side-light": {
+        "role": "neutral",
+        "displayName": "Putty Key Side",
+        "tonalRamp": [
+          "oklch(15.00% 0.01333 86.66)",
+          "oklch(26.00% 0.02144 86.66)",
+          "oklch(38.00% 0.02694 86.66)",
+          "oklch(50.00% 0.02923 86.66)",
+          "oklch(62.00% 0.02829 86.66)",
+          "oklch(74.00% 0.02413 86.66)",
+          "oklch(85.00% 0.01742 86.66)",
+          "oklch(95.00% 0.00829 86.66)"
+        ]
+      },
+      "key-side-dark": {
+        "role": "neutral",
+        "displayName": "Near-Black Teal Key Side",
+        "tonalRamp": [
+          "oklch(15.00% 0.01209 208.28)",
+          "oklch(26.00% 0.01945 208.28)",
+          "oklch(38.00% 0.02444 208.28)",
+          "oklch(50.00% 0.02652 208.28)",
+          "oklch(62.00% 0.02566 208.28)",
+          "oklch(74.00% 0.02189 208.28)",
+          "oklch(85.00% 0.01581 208.28)",
+          "oklch(95.00% 0.00752 208.28)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "tonalRamp": [
+          "oklch(15.00% 0.00000 0.00)",
+          "oklch(26.00% 0.00000 0.00)",
+          "oklch(38.00% 0.00000 0.00)",
+          "oklch(50.00% 0.00000 0.00)",
+          "oklch(62.00% 0.00000 0.00)",
+          "oklch(74.00% 0.00000 0.00)",
+          "oklch(85.00% 0.00000 0.00)",
+          "oklch(95.00% 0.00000 0.00)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "title": {
+        "displayName": "Rounded Title",
+        "purpose": "Native 26-point semibold rounded titles; CSS previews use logical pixel approximations."
+      },
+      "headline": {
+        "displayName": "Rounded List Headline",
+        "purpose": "Native 23-point wrapping acknowledgments introduction."
+      },
+      "brand": {
+        "displayName": "Rounded Brand",
+        "purpose": "Native 18-point semibold sidebar app name."
+      },
+      "body": {
+        "displayName": "System Text",
+        "purpose": "Native body, callout, headline, title3 and caption metrics selected by context; no authored global numeric metrics."
+      },
+      "code": {
+        "displayName": "System Monospace",
+        "purpose": "Keycode fields and technical notices use native body or caption metrics."
+      },
+      "key-label": {
+        "displayName": "Resting Key Label",
+        "purpose": "13-point cap; actual size is min(13, geometryScale × 0.26), regular, with up to two lines."
+      },
+      "key-label-pressed": {
+        "displayName": "Pressed Key Label",
+        "purpose": "The same geometry-driven size as the resting label, semibold on apricot."
+      },
+      "key-count": {
+        "displayName": "Heatmap Count",
+        "purpose": "10-point cap; actual size is min(10, geometryScale × 0.20), with monospaced digits."
+      }
+    },
+    "shadows": [
+      {
+        "name": "keycap-contact",
+        "value": "0 3px 1px rgb(0 0 0 / 0.1)",
+        "purpose": "CSS approximation of SwiftUI shadow black opacity 0.1, radius 1 point, vertical offset 3 points. The colored 3-point key side is a separate physical material."
+      }
+    ],
+    "motion": [],
+    "breakpoints": [
+      {
+        "name": "acknowledgments-detail-compact",
+        "value": "640px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Prominent Native Action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "HTML/CSS approximation of a bordered-prominent SwiftUI button. Native macOS owns its actual metrics, focus, hover and disabled rendering.",
+      "html": "<button class=\"ds-primary\" type=\"button\">Apply Key</button>",
+      "css": ".ds-primary{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:13px;background:rgb(75% 25% 3.5%);color:#fff;border:1px solid rgb(0 0 0 / .12);border-radius:5px;padding:4px 12px;cursor:default}.ds-primary:hover:not(:disabled){filter:brightness(1.08)}.ds-primary:focus-visible{outline:2px solid #bf4009;outline-offset:3px}.ds-primary:active:not(:disabled){filter:brightness(.9)}.ds-primary:disabled{opacity:.45}@media(prefers-color-scheme:dark){.ds-primary:focus-visible{outline-color:#ffae64}}"
+    },
+    {
+      "name": "Secondary Native Action",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Approximation of an ordinary native supporting action; browser system colors stand in for AppKit control colors.",
+      "html": "<button class=\"ds-secondary\" type=\"button\">Restore Firmware Colors</button>",
+      "css": ".ds-secondary{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:13px;color-scheme:light dark;color:ButtonText;background:ButtonFace;border:1px solid rgb(0 0 0 / .15);border-radius:5px;padding:4px 12px;cursor:default}.ds-secondary:hover:not(:disabled){filter:brightness(.96)}.ds-secondary:focus-visible{outline:2px solid #bf4009;outline-offset:3px}.ds-secondary:active:not(:disabled){filter:brightness(.9)}.ds-secondary:disabled{opacity:.45}@media(prefers-color-scheme:dark){.ds-secondary{color:#ffae64;border-color:rgb(255 255 255 / .12)}.ds-secondary:hover:not(:disabled){filter:brightness(1.12)}.ds-secondary:focus-visible{outline-color:#ffae64}}"
+    },
+    {
+      "name": "Editor Action Menu",
+      "kind": "custom",
+      "refersTo": "menu-light",
+      "description": "Approximation of the native borderless editor menu. Expand the disclosure to preview menu choices; the source uses SwiftUI Menu, not HTML details.",
+      "html": "<details class=\"ds-menu\"><summary>Choose Tap <svg width=\"10\" height=\"10\" viewBox=\"0 0 10 10\" fill=\"none\" aria-hidden=\"true\"><path d=\"m2 3.5 3 3 3-3\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></summary><div class=\"ds-menu-options\"><button type=\"button\">KC_A</button><button type=\"button\">KC_ESCAPE</button><button type=\"button\">Transparent</button></div></details>",
+      "css": ".ds-menu{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:13px;color-scheme:light dark;color:#bf4009;width:max-content}.ds-menu>summary{display:flex;align-items:center;gap:4px;list-style:none;cursor:default;padding:4px}.ds-menu>summary::-webkit-details-marker{display:none}.ds-menu>summary:hover{background:rgb(0 0 0 / .05);border-radius:4px}.ds-menu>summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}.ds-menu>summary:active{opacity:.7}.ds-menu-options{display:grid;gap:2px;padding:4px;border:1px solid rgb(0 0 0 / .15);border-radius:5px;background:Canvas;color:CanvasText}.ds-menu-options>button{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:13px;border:0;background:transparent;color:inherit;text-align:left;padding:4px 8px;border-radius:3px}.ds-menu-options>button:hover,.ds-menu-options>button:focus-visible{color:HighlightText;background:Highlight;outline:none}.ds-menu-options>button:active{filter:brightness(.9)}@media(prefers-color-scheme:dark){.ds-menu{color:#ffae64}.ds-menu>summary:hover{background:rgb(255 255 255 / .08)}}"
+    },
+    {
+      "name": "Technical Text Field",
+      "kind": "input",
+      "refersTo": "input-code",
+      "description": "Approximation of a labeled rounded-border keycode field. Editing and focus are interactive; metrics and native focus rings remain platform-owned in SwiftUI.",
+      "html": "<label class=\"ds-code-field\"><span>Tap</span><input type=\"text\" value=\"KC_EQUAL\" spellcheck=\"false\" aria-label=\"Tap keycode\"></label>",
+      "css": ".ds-code-field{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:13px;color-scheme:light dark;color:CanvasText;display:grid;grid-template-columns:70px minmax(140px,1fr);gap:18px;align-items:center;max-width:430px}.ds-code-field>input{font-family:SFMono-Regular,Menlo,monospace;font-size:13px;color:FieldText;background:Field;border:1px solid rgb(0 0 0 / .18);border-radius:5px;padding:4px 7px;min-width:0}.ds-code-field>input:hover:not(:disabled){border-color:#bf4009}.ds-code-field>input:focus-visible{outline:2px solid #bf4009;outline-offset:1px}.ds-code-field>input:disabled{opacity:.45}@media(prefers-color-scheme:dark){.ds-code-field>input{border-color:rgb(255 255 255 / .15)}.ds-code-field>input:hover:not(:disabled),.ds-code-field>input:focus-visible{border-color:#ffae64;outline-color:#ffae64}}"
+    },
+    {
+      "name": "Native Sidebar Navigation",
+      "kind": "nav",
+      "refersTo": "navigation-light",
+      "description": "Approximation of the teal SwiftUI sidebar. Radio selection demonstrates native-style selection and keyboard movement; the system highlight is intentionally retained.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Preview pages\"><div class=\"ds-nav-brand\">KeyGuru</div><label class=\"ds-nav-row\"><input type=\"radio\" name=\"ds-page\" checked><span><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><rect x=\"1.5\" y=\"3.5\" width=\"13\" height=\"9\" rx=\"1.5\" stroke=\"currentColor\"/><path d=\"M4 6h1m2 0h1m2 0h1M4 8h1m2 0h1m2 0h1M5 10h6\" stroke=\"currentColor\" stroke-linecap=\"round\"/></svg>Keyboard</span></label><label class=\"ds-nav-row\"><input type=\"radio\" name=\"ds-page\"><span><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2 2h4v4H2zM10 2h4v4h-4zM2 10h4v4H2zM10 10h4v4h-4z\" stroke=\"currentColor\" stroke-linejoin=\"round\"/></svg>Heatmap</span></label><p class=\"ds-nav-status\">Voyager · design preview</p></nav>",
+      "css": ".ds-nav{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:13px;color-scheme:light dark;color:CanvasText;background:#e4eeea;width:220px;padding:16px 8px}.ds-nav-brand{font-family:\"SF Pro Rounded\",-apple-system,sans-serif;font-weight:600;font-size:18px;padding:2px 8px 20px}.ds-nav-row{display:block;position:relative}.ds-nav-row>input{position:absolute;opacity:0;width:1px;height:1px}.ds-nav-row>span{display:flex;align-items:center;gap:8px;border-radius:6px;padding:8px;cursor:default}.ds-nav-row>input:checked+span{color:HighlightText;background:Highlight}.ds-nav-row:hover>input:not(:checked)+span{background:rgb(0 0 0 / .06)}.ds-nav-row>input:focus-visible+span{outline:2px solid #bf4009;outline-offset:2px}.ds-nav-row:active>span{filter:brightness(.92)}.ds-nav-status{margin:24px 8px 0;opacity:.65;font-size:12px}@media(prefers-color-scheme:dark){.ds-nav{background:#092024}.ds-nav-row:hover>input:not(:checked)+span{background:rgb(255 255 255 / .08)}.ds-nav-row>input:focus-visible+span{outline-color:#ffae64}}"
+    },
+    {
+      "name": "Key Inspector Group",
+      "kind": "card",
+      "refersTo": "inspector",
+      "description": "Approximation of the native GroupBox and its 12-point inner inset. The field keeps the preview interactive; the group material and corner metrics are native in the app.",
+      "html": "<section class=\"ds-inspector\" aria-labelledby=\"ds-inspector-title\"><h3 id=\"ds-inspector-title\">Key 1 · Layer 0</h3><label class=\"ds-inspector-row\"><span>Tap</span><input type=\"text\" value=\"KC_EQUAL\" aria-label=\"Inspector tap keycode\" spellcheck=\"false\"></label><p>Use QMK keycodes. Leave extra stages empty for a simple key.</p></section>",
+      "css": ".ds-inspector{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:13px;color-scheme:light dark;color:CanvasText;background:rgb(255 255 255 / .18);border:1px solid rgb(0 0 0 / .08);border-radius:8px;padding:12px;max-width:440px}.ds-inspector>h3{font-size:13px;font-weight:600;margin:0 0 14px}.ds-inspector-row{display:grid;grid-template-columns:70px minmax(100px,1fr);gap:18px;align-items:center}.ds-inspector-row>input{min-width:0;color:FieldText;background:Field;border:1px solid rgb(0 0 0 / .18);border-radius:5px;padding:4px 7px;font:13px SFMono-Regular,Menlo,monospace}.ds-inspector-row>input:hover{border-color:#bf4009}.ds-inspector-row>input:focus-visible{outline:2px solid #bf4009;outline-offset:1px}.ds-inspector>p{margin:14px 0 0;font-size:11px;opacity:.65}@media(prefers-color-scheme:dark){.ds-inspector{background:rgb(255 255 255 / .025);border-color:rgb(255 255 255 / .04)}.ds-inspector-row>input{border-color:rgb(255 255 255 / .15)}.ds-inspector-row>input:hover,.ds-inspector-row>input:focus-visible{border-color:#ffae64;outline-color:#ffae64}}"
+    },
+    {
+      "name": "Tactile Keyboard Keycap",
+      "kind": "custom",
+      "refersTo": "keycap-light",
+      "description": "Approximation of keycap and plate materials. A is resting, U is hardware-pressed, and the checkbox toggles selection on the final key. Pointer press previews the pressed appearance without claiming hardware behavior.",
+      "html": "<div class=\"ds-keyboard\"><button class=\"ds-keycap\" type=\"button\" aria-label=\"A, resting\">A</button><button class=\"ds-keycap ds-keycap-pressed\" type=\"button\" aria-label=\"U, pressed\">U</button><label class=\"ds-key-choice\"><input type=\"checkbox\" aria-label=\"Select semicolon key\"><span class=\"ds-keycap\">;</span></label></div>",
+      "css": ".ds-keyboard{--ds-key-face:#fffaed;--ds-key-shade:#f2e9d6;--ds-key-side:#c5bca8;--ds-key-text:CanvasText;--ds-key-action:#bf4009;display:flex;align-items:center;gap:5px;padding:22px;background:#dce7e0;border-radius:20px;color-scheme:light dark}.ds-keycap{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:13px;display:flex;align-items:center;justify-content:center;width:48px;height:48px;padding:3px;border:0;position:relative;color:var(--ds-key-text);background:linear-gradient(to bottom,var(--ds-key-face),var(--ds-key-shade));border-radius:6px;box-shadow:0 3px 0 var(--ds-key-side),0 3px 1px rgb(0 0 0 / .1),inset 0 0 0 .5px rgb(255 255 255 / .12);cursor:default}.ds-keycap-pressed,.ds-keycap:active{color:rgb(3.5% 19% 21%);background:rgb(100% 68% 39%);font-weight:600}.ds-keycap:hover{filter:brightness(1.025)}.ds-keycap:focus-visible{outline:2px solid var(--ds-key-action);outline-offset:3px}.ds-key-choice{display:block;position:relative}.ds-key-choice>input{position:absolute;opacity:0;width:1px;height:1px}.ds-key-choice>input:checked+.ds-keycap{outline:2px solid var(--ds-key-action);outline-offset:-2px}.ds-key-choice>input:focus-visible+.ds-keycap{outline:2px solid var(--ds-key-action);outline-offset:3px}.ds-key-choice:hover>.ds-keycap{filter:brightness(1.025)}.ds-key-choice:active>.ds-keycap{color:rgb(3.5% 19% 21%);background:rgb(100% 68% 39%);font-weight:600}@media(prefers-color-scheme:dark){.ds-keyboard{--ds-key-face:#285054;--ds-key-shade:#244448;--ds-key-side:#071b1e;--ds-key-action:#ffae64;background:#15383b}}"
+    },
+    {
+      "name": "Native Labeled Toggle",
+      "kind": "input",
+      "description": "Approximation using a browser-native checkbox for a SwiftUI toggle. The source inherits the adaptive action tint; macOS owns the actual control rendering, with an explicit label and keyboard focus.",
+      "html": "<label class=\"ds-toggle\"><input type=\"checkbox\" checked><span>Count key presses this session</span></label>",
+      "css": ".ds-toggle{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:13px;display:flex;align-items:center;gap:8px;color-scheme:light dark;color:CanvasText;cursor:default}.ds-toggle>input{accent-color:#bf4009;width:16px;height:16px;margin:0}.ds-toggle:hover>span{text-decoration:underline;text-decoration-color:rgb(128 128 128 / .4);text-underline-offset:3px}.ds-toggle>input:focus-visible{outline:2px solid #bf4009;outline-offset:3px}.ds-toggle>input:active{filter:brightness(.9)}.ds-toggle>input:disabled,.ds-toggle>input:disabled+span{opacity:.45}@media(prefers-color-scheme:dark){.ds-toggle>input{accent-color:#ffae64}.ds-toggle>input:focus-visible{outline-color:#ffae64}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Playful Keycap",
+    "overview": "The orange/apricot keycap on deep teal is the app's visual anchor. Rounded headings and sculpted keyboard surfaces bring the icon's warmth into a familiar macOS utility. The personality is playful and tactile; navigation, forms and control behavior remain native.\n\nLight appearance pairs a warm paper canvas with pale teal structure and cream key faces. Dark appearance turns the same structure into deep teal layers. Color marks actions, selection and keyboard state without competing with labels. Operational content stays compact and readable, with room around the keyboard and clear grouping around controls.",
+    "keyCharacteristics": [
+      "Warm orange actions and apricot key feedback against teal structure.",
+      "SF Rounded titles with standard system body text and SF Symbols.",
+      "Physical keycap depth within otherwise restrained native surfaces.",
+      "System appearance, native keyboard navigation and semantic text colors."
+    ],
+    "rules": [
+      {
+        "name": "The State Rule",
+        "body": "A selected key has an action-colored outline; a pressed key has an apricot face and ink label. Selection and pressing remain visually distinct, including when they coincide.",
+        "section": "colors"
+      },
+      {
+        "name": "The Native Type Rule",
+        "body": "Keep SF Rounded for the established title roles, system text for controls and prose, and system monospace for technical values. Preserve native text-style metrics where the app has not authored a fixed size.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tactility Rule",
+        "body": "Concentrate custom physical depth on the keycaps. Let native controls and tonal containers provide the rest of the hierarchy.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do match each authored light surface to its dark counterpart and keep semantic system text adaptive.",
+      "Do distinguish the fixed prominent-button fill from the adaptive action tint and apricot pressed-key face.",
+      "Do preserve SF Rounded title roles, native body styles and readable monospaced technical values.",
+      "Do preserve physical keyboard geometry, immediate live feedback and numeric heatmap counts.",
+      "Do let acknowledgments headings wrap and switch its detail panes at the source-defined threshold.",
+      "Do retain native control semantics, focus, disabled states, destructive roles and accessible labels."
+    ],
+    "donts": [
+      "Don't treat key selection, hardware pressing and heatmap intensity as the same visual state.",
+      "Don't replace native navigation, menus and form controls with a custom web-style control system.",
+      "Don't spread the keycap's physical ledge and contact shadow across unrelated containers.",
+      "Don't add a global fixed text color, control radius, motion scale or app breakpoint that the source does not define.",
+      "Don't use synthetic preview data, screenshot chrome or browser approximation metrics as new production design tokens."
+    ]
+  }
+}

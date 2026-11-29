@@ -1,0 +1,8 @@
+/target/
+/build/
+/macos/.build/
+/.impeccable/review/
+.DS_Store
+__pycache__/
+*.py[cod]
+
